@@ -1,6 +1,6 @@
-import { useEffect, useState, type FormEvent } from 'react';
-import { Edit, Globe, GlobeLock, Plus, Trash2 } from 'lucide-react';
-import type { Project, ScheduleItem } from '../../types';
+import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
+import { Edit, Globe, GlobeLock, Plus, Trash2, Upload, User, X } from 'lucide-react';
+import type { Project, ScheduleItem, ScheduleSpeaker } from '../../types';
 import { PROJECT_CATEGORY_SUGGESTIONS } from '../../utils/defaults';
 import { getAllProjects } from '../../services/projects';
 import {
@@ -9,9 +9,12 @@ import {
   getAllSchedule,
   updateScheduleItem,
 } from '../../services/content';
-import { formatDate, formatTime12h } from '../../utils/format';
+import { uploadToCloudinary } from '../../services/cloudinary';
+import { cloudinaryOptimize, formatDate, formatTime12h } from '../../utils/format';
 import { useToast } from '../../hooks/useToast';
 import { AdminLayout } from '../../components/admin/AdminLayout';
+
+const EMPTY_SPEAKER: ScheduleSpeaker = { name: '', role: '', photoUrl: '' };
 
 export function AdminSchedule() {
   const toast = useToast();
@@ -19,6 +22,8 @@ export function AdminSchedule() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploadingIdx, setUploadingIdx] = useState<number | null>(null);
+  const [uploadPct, setUploadPct] = useState<number>(0);
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [title, setTitle] = useState('');
@@ -29,6 +34,7 @@ export function AdminSchedule() {
   const [endTime, setEndTime] = useState('11:30');
   const [venue, setVenue] = useState('');
   const [description, setDescription] = useState('');
+  const [speakers, setSpeakers] = useState<ScheduleSpeaker[]>([{ ...EMPTY_SPEAKER }]);
   const [published, setPublished] = useState(true);
 
   const loadData = async () => {
@@ -58,6 +64,7 @@ export function AdminSchedule() {
     setEndTime('11:30');
     setVenue('');
     setDescription('');
+    setSpeakers([{ ...EMPTY_SPEAKER }]);
     setPublished(true);
   };
 
@@ -71,8 +78,46 @@ export function AdminSchedule() {
     setEndTime(item.endTime || '');
     setVenue(item.venue || '');
     setDescription(item.description || '');
+    setSpeakers(
+      item.speakers && item.speakers.length > 0
+        ? item.speakers.map((s) => ({
+            name: s.name || '',
+            role: s.role || '',
+            photoUrl: s.photoUrl || '',
+          }))
+        : [{ ...EMPTY_SPEAKER }]
+    );
     setPublished(item.published);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const updateSpeaker = (index: number, patch: Partial<ScheduleSpeaker>) => {
+    setSpeakers((prev) => prev.map((sp, i) => (i === index ? { ...sp, ...patch } : sp)));
+  };
+
+  const handleSpeakerPhotoUpload = async (
+    index: number,
+    e: ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingIdx(index);
+    setUploadPct(0);
+    try {
+      const res = await uploadToCloudinary(file, {
+        folder: 'consortium30/speakers',
+        resourceType: 'image',
+        onProgress: setUploadPct,
+      });
+      updateSpeaker(index, { photoUrl: res.secureUrl });
+      toast.success('Speaker photo uploaded');
+    } catch (err) {
+      toast.error('Upload failed', err instanceof Error ? err.message : undefined);
+    } finally {
+      setUploadingIdx(null);
+      setUploadPct(0);
+      e.target.value = '';
+    }
   };
 
   const handleSubmit = async (e: FormEvent) => {
@@ -85,6 +130,14 @@ export function AdminSchedule() {
     setSaving(true);
     try {
       const linkedProj = projects.find((p) => p.id === projectId);
+      const cleanSpeakers: ScheduleSpeaker[] = speakers
+        .map((s) => ({
+          name: s.name.trim(),
+          role: (s.role || '').trim(),
+          photoUrl: (s.photoUrl || '').trim(),
+        }))
+        .filter((s) => s.name.length > 0 || s.photoUrl.length > 0);
+
       const payload = {
         title: title.trim(),
         projectId,
@@ -95,6 +148,7 @@ export function AdminSchedule() {
         endTime,
         venue: venue.trim(),
         description: description.trim(),
+        speakers: cleanSpeakers,
         published,
       };
       if (editingId) {
@@ -141,7 +195,7 @@ export function AdminSchedule() {
   return (
     <AdminLayout
       title="Schedule Management"
-      subtitle="Manage date-wise sessions, linked projects, times, and venues"
+      subtitle="Manage date-wise sessions, speakers, linked projects, times, and venues"
     >
       <form
         onSubmit={handleSubmit}
@@ -263,9 +317,110 @@ export function AdminSchedule() {
               rows={2}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Speakers, format, or key highlights..."
+              placeholder="Session overview, format, or key highlights..."
               className={inputClass}
             />
+          </div>
+
+          {/* Optional Speakers Section */}
+          <div className="sm:col-span-3 rounded-xl border border-muted-blue/25 bg-surface p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className={labelClass}>Speakers (Optional)</p>
+                <p className="mt-0.5 text-xs text-soft-grey">
+                  Add speaker names and optionally upload their portrait photo.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSpeakers((prev) => [...prev, { ...EMPTY_SPEAKER }])}
+                className="inline-flex items-center gap-1.5 rounded-full bg-muted-blue px-3.5 py-1.5 text-xs font-semibold text-[#EAEAEA] hover:bg-muted-blue-hover"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                Add Speaker
+              </button>
+            </div>
+
+            <div className="mt-4 space-y-3">
+              {speakers.map((speaker, idx) => (
+                <div
+                  key={idx}
+                  className="grid items-center gap-3 rounded-xl border border-light-grey/10 bg-card p-3 sm:grid-cols-12"
+                >
+                  {/* Photo preview / upload */}
+                  <div className="flex items-center gap-3 sm:col-span-4">
+                    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-muted-blue/40 bg-surface">
+                      {speaker.photoUrl ? (
+                        <img
+                          src={cloudinaryOptimize(speaker.photoUrl, 200)}
+                          alt={speaker.name || 'Speaker'}
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center text-soft-grey">
+                          <User className="h-5 w-5" />
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-muted-blue/45 bg-surface px-3 py-1.5 text-[11px] font-semibold text-light-grey hover:border-muted-blue">
+                        <Upload className="h-3 w-3 text-muted-blue" />
+                        {uploadingIdx === idx ? `Uploading ${uploadPct}%` : 'Upload Photo'}
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={(e) => void handleSpeakerPhotoUpload(idx, e)}
+                          className="sr-only"
+                        />
+                      </label>
+                      {speaker.photoUrl && (
+                        <button
+                          type="button"
+                          onClick={() => updateSpeaker(idx, { photoUrl: '' })}
+                          className="text-left text-[10px] text-brick-red underline"
+                        >
+                          Remove photo
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Speaker Name */}
+                  <div className="sm:col-span-4">
+                    <input
+                      type="text"
+                      value={speaker.name}
+                      onChange={(e) => updateSpeaker(idx, { name: e.target.value })}
+                      placeholder="Speaker Name (optional)"
+                      className="w-full rounded-lg border border-muted-blue/30 bg-surface px-3 py-2 text-xs text-light-grey placeholder:text-soft-grey/50"
+                    />
+                  </div>
+
+                  {/* Role / Designation + Remove */}
+                  <div className="flex items-center gap-2 sm:col-span-4">
+                    <input
+                      type="text"
+                      value={speaker.role || ''}
+                      onChange={(e) => updateSpeaker(idx, { role: e.target.value })}
+                      placeholder="Role / Title (optional)"
+                      className="w-full rounded-lg border border-muted-blue/30 bg-surface px-3 py-2 text-xs text-light-grey placeholder:text-soft-grey/50"
+                    />
+                    {speakers.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSpeakers((prev) => prev.filter((_, i) => i !== idx))
+                        }
+                        className="rounded-lg border border-brick-red/40 p-2 text-brick-red hover:bg-brick-red hover:text-light-grey"
+                        aria-label="Remove speaker"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -281,8 +436,8 @@ export function AdminSchedule() {
           </label>
           <button
             type="submit"
-            disabled={saving}
-            className="inline-flex items-center gap-2 rounded-full bg-brick-red px-6 py-2.5 text-xs font-semibold text-light-grey hover:bg-brick-red-hover"
+            disabled={saving || uploadingIdx !== null}
+            className="inline-flex items-center gap-2 rounded-full bg-brick-red px-6 py-2.5 text-xs font-semibold text-light-grey hover:bg-brick-red-hover disabled:opacity-50"
           >
             <Plus className="h-4 w-4" />
             {saving ? 'Saving...' : editingId ? 'Update Event' : 'Add to Schedule'}
@@ -327,12 +482,37 @@ export function AdminSchedule() {
                   {item.title}
                 </h3>
                 <p className="text-xs text-soft-grey">
-                  {item.venue}
+                  {item.venue || 'Venue TBA'}
                   {item.projectTitle ? ` • Linked: ${item.projectTitle}` : ''}
                 </p>
+
+                {item.speakers && item.speakers.length > 0 && (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {item.speakers.map((sp, i) => (
+                      <div
+                        key={`${sp.name}-${i}`}
+                        className="inline-flex items-center gap-2 rounded-full border border-muted-blue/30 bg-surface px-2.5 py-1 text-xs"
+                      >
+                        {sp.photoUrl ? (
+                          <img
+                            src={cloudinaryOptimize(sp.photoUrl, 120)}
+                            alt={sp.name}
+                            className="h-5 w-5 rounded-full object-cover"
+                          />
+                        ) : (
+                          <User className="h-3.5 w-3.5 text-muted-blue" />
+                        )}
+                        <span className="font-medium text-light-grey">
+                          {sp.name || 'Speaker'}
+                        </span>
+                        {sp.role && <span className="text-soft-grey">• {sp.role}</span>}
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex shrink-0 items-center gap-2">
                 <button
                   type="button"
                   onClick={() => handleEdit(item)}

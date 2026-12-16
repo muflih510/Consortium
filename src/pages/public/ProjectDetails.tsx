@@ -114,11 +114,10 @@ export function ProjectDetails() {
                     {project.category}
                   </span>
                   <span
-                    className={`rounded-full px-3.5 py-1 text-xs font-semibold ${
-                      availability.tone === 'open'
-                        ? 'border border-muted-blue/50 bg-card text-light-grey'
-                        : 'border border-brick-red/45 bg-card text-soft-grey'
-                    }`}
+                    className={`rounded-full px-3.5 py-1 text-xs font-semibold ${availability.tone === 'open'
+                      ? 'border border-muted-blue/50 bg-card text-light-grey'
+                      : 'border border-brick-red/45 bg-card text-soft-grey'
+                      }`}
                   >
                     {availability.label}
                   </span>
@@ -149,12 +148,12 @@ export function ProjectDetails() {
               </div>
 
               <div className="lg:col-span-5">
-                <div className="overflow-hidden rounded-2xl border border-muted-blue/35 bg-card shadow-2xl">
+                <div className="overflow-hidden rounded-2xl border border-muted-blue/35 bg-canvas p-2 shadow-2xl">
                   {project.coverImage ? (
                     <img
-                      src={cloudinaryOptimize(project.coverImage, 1000)}
+                      src={cloudinaryOptimize(project.coverImage, 1200)}
                       alt={project.title}
-                      className="aspect-[16/10] w-full object-cover"
+                      className="max-h-[520px] w-full rounded-xl object-contain"
                     />
                   ) : (
                     <div className="bg-editorial-grid flex aspect-[16/10] items-center justify-center p-8 text-center">

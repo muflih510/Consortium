@@ -110,11 +110,10 @@ export function ProjectsSection({ projects, counters, loading }: ProjectsSection
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition ${
-                  selectedCategory === cat
-                    ? 'bg-brick-red text-light-grey shadow-sm'
-                    : 'border border-muted-blue/30 bg-surface text-soft-grey hover:border-muted-blue hover:text-light-grey'
-                }`}
+                className={`rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition ${selectedCategory === cat
+                  ? 'bg-brick-red text-light-grey shadow-sm'
+                  : 'border border-muted-blue/30 bg-surface text-soft-grey hover:border-muted-blue hover:text-light-grey'
+                  }`}
               >
                 {cat}
               </button>
@@ -153,14 +152,22 @@ export function ProjectsSection({ projects, counters, loading }: ProjectsSection
                   transition={{ duration: 0.45, delay: Math.min(idx * 0.05, 0.25) }}
                   className="group flex flex-col overflow-hidden rounded-2xl border border-muted-blue/25 bg-card shadow-lg transition duration-300 hover:-translate-y-1 hover:border-brick-red/65 hover:shadow-2xl"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-surface">
+                  <div className="relative aspect-[4/3] overflow-hidden border-b border-light-grey/10 bg-surface p-2">
                     {project.coverImage ? (
-                      <img
-                        src={cloudinaryOptimize(project.coverImage, 800)}
-                        alt={project.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                      />
+                      <>
+                        <img
+                          src={cloudinaryOptimize(project.coverImage, 400)}
+                          alt=""
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-20 blur-xl"
+                        />
+                        <img
+                          src={cloudinaryOptimize(project.coverImage, 900)}
+                          alt={project.title}
+                          loading="lazy"
+                          className="relative z-10 h-full w-full object-contain transition duration-500 group-hover:scale-[1.03]"
+                        />
+                      </>
                     ) : (
                       <div className="bg-editorial-grid flex h-full w-full items-center justify-center p-6 text-center">
                         <span className="font-display text-3xl text-muted-blue">
@@ -168,27 +175,25 @@ export function ProjectsSection({ projects, counters, loading }: ProjectsSection
                         </span>
                       </div>
                     )}
-                    <div className="absolute top-3 left-3 flex flex-wrap gap-2">
-                      <span className="rounded-full border border-muted-blue/45 bg-canvas/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-muted-blue backdrop-blur-sm">
+                  </div>
+
+                  <div className="flex flex-1 flex-col p-6">
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                      <span className="rounded-full border border-muted-blue/45 bg-surface px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-muted-blue">
                         {project.category}
                       </span>
-                    </div>
-                    <div className="absolute right-3 bottom-3">
                       <span
-                        className={`rounded-full px-3 py-1 text-[11px] font-semibold backdrop-blur-sm ${
+                        className={`rounded-full px-3 py-1 text-[11px] font-semibold ${
                           availability.tone === 'open'
-                            ? 'border border-muted-blue/50 bg-canvas/90 text-light-grey'
+                            ? 'border border-muted-blue/50 bg-surface text-light-grey'
                             : availability.tone === 'upcoming'
-                              ? 'border border-muted-blue/40 bg-surface/90 text-soft-grey'
-                              : 'border border-brick-red/40 bg-canvas/90 text-soft-grey'
+                              ? 'border border-muted-blue/40 bg-surface text-soft-grey'
+                              : 'border border-brick-red/40 bg-surface text-soft-grey'
                         }`}
                       >
                         {availability.label}
                       </span>
                     </div>
-                  </div>
-
-                  <div className="flex flex-1 flex-col p-6">
                     <h3 className="font-display text-2xl leading-snug font-semibold text-light-grey transition group-hover:text-muted-blue">
                       {project.title}
                     </h3>

@@ -7,9 +7,10 @@ import {
   Clock,
   List,
   MapPin,
+  User,
 } from 'lucide-react';
 import type { Project, ScheduleItem } from '../../types';
-import { formatDate, formatTime12h } from '../../utils/format';
+import { cloudinaryOptimize, formatDate, formatTime12h } from '../../utils/format';
 
 interface ScheduleSectionProps {
   schedule: ScheduleItem[];
@@ -246,10 +247,47 @@ export function ScheduleSection({ schedule, projects, loading }: ScheduleSection
                           </p>
                         )}
 
+                        {event.speakers && event.speakers.length > 0 && (
+                          <div className="mt-4 flex flex-wrap gap-3">
+                            {event.speakers.map((speaker, idx) => (
+                              <div
+                                key={`${speaker.name}-${idx}`}
+                                className="inline-flex items-center gap-3 rounded-xl border border-muted-blue/30 bg-surface px-3.5 py-2"
+                              >
+                                {speaker.photoUrl ? (
+                                  <img
+                                    src={cloudinaryOptimize(speaker.photoUrl, 160)}
+                                    alt={speaker.name || 'Speaker'}
+                                    loading="lazy"
+                                    className="h-10 w-10 shrink-0 rounded-full border border-muted-blue/40 object-cover"
+                                  />
+                                ) : (
+                                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-muted-blue/35 bg-card text-muted-blue">
+                                    <User className="h-4 w-4" />
+                                  </div>
+                                )}
+                                <div className="leading-tight">
+                                  <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-blue">
+                                    Speaker
+                                  </p>
+                                  {speaker.name && (
+                                    <p className="text-sm font-semibold text-light-grey">
+                                      {speaker.name}
+                                    </p>
+                                  )}
+                                  {speaker.role && (
+                                    <p className="text-[11px] text-soft-grey">{speaker.role}</p>
+                                  )}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
                         <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-light-grey/10 pt-4 text-xs">
                           <span className="inline-flex items-center gap-1.5 text-soft-grey">
                             <MapPin className="h-3.5 w-3.5 text-brick-red" />
-                            {event.venue}
+                            {event.venue || 'Venue TBA'}
                           </span>
                           {slug && (
                             <Link
@@ -327,18 +365,29 @@ export function ScheduleSection({ schedule, projects, loading }: ScheduleSection
                         {cell.dayNum}
                       </div>
                       <div className="mt-1.5 space-y-1">
-                        {cell.events.map((ev) => (
-                          <div
-                            key={ev.id}
-                            className="rounded-md border border-muted-blue/30 bg-card px-2 py-1 text-left text-[11px] leading-tight text-light-grey"
-                            title={`${ev.title} (${formatTime12h(ev.startTime)} • ${ev.venue})`}
-                          >
-                            <p className="truncate font-semibold text-muted-blue">{ev.title}</p>
-                            <p className="font-mono-num truncate text-[10px] text-soft-grey">
-                              {formatTime12h(ev.startTime)}
-                            </p>
-                          </div>
-                        ))}
+                        {cell.events.map((ev) => {
+                          const speakerSummary = ev.speakers
+                            ?.map((s) => s.name)
+                            .filter(Boolean)
+                            .join(', ');
+                          return (
+                            <div
+                              key={ev.id}
+                              className="rounded-md border border-muted-blue/30 bg-card px-2 py-1 text-left text-[11px] leading-tight text-light-grey"
+                              title={`${ev.title}${speakerSummary ? ` • ${speakerSummary}` : ''} (${formatTime12h(ev.startTime)} • ${ev.venue || 'Venue TBA'})`}
+                            >
+                              <p className="truncate font-semibold text-muted-blue">{ev.title}</p>
+                              {speakerSummary && (
+                                <p className="truncate text-[10px] text-light-grey/85">
+                                  {speakerSummary}
+                                </p>
+                              )}
+                              <p className="font-mono-num truncate text-[10px] text-soft-grey">
+                                {formatTime12h(ev.startTime)}
+                              </p>
+                            </div>
+                          );
+                        })}
                       </div>
                     </>
                   )}

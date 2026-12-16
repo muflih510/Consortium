@@ -100,6 +100,12 @@ export interface ProjectCounter {
   updatedAt?: FirestoreDate;
 }
 
+export interface ScheduleSpeaker {
+  name: string;
+  role?: string;
+  photoUrl?: string;
+}
+
 export interface ScheduleItem {
   id: string;
   title: string;
@@ -111,6 +117,7 @@ export interface ScheduleItem {
   endTime: string; // HH:mm
   venue: string;
   description: string;
+  speakers?: ScheduleSpeaker[];
   published: boolean;
   createdAt?: FirestoreDate;
   updatedAt?: FirestoreDate;

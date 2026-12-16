@@ -98,11 +98,10 @@ export function AdminProjects() {
             key={status}
             type="button"
             onClick={() => setFilterStatus(status)}
-            className={`rounded-full px-4 py-1.5 text-xs font-semibold capitalize transition ${
-              filterStatus === status
-                ? 'bg-brick-red text-light-grey'
-                : 'border border-muted-blue/30 bg-card text-soft-grey hover:text-light-grey'
-            }`}
+            className={`rounded-full px-4 py-1.5 text-xs font-semibold capitalize transition ${filterStatus === status
+              ? 'bg-brick-red text-light-grey'
+              : 'border border-muted-blue/30 bg-card text-soft-grey hover:text-light-grey'
+              }`}
           >
             {status} (
             {status === 'all'
@@ -139,7 +138,7 @@ export function AdminProjects() {
                     <img
                       src={cloudinaryOptimize(project.coverImage, 400)}
                       alt={project.title}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-contain p-1"
                     />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center px-2 text-center text-xs font-semibold text-muted-blue">
@@ -151,11 +150,10 @@ export function AdminProjects() {
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span
-                      className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
-                        project.status === 'published'
-                          ? 'border-muted-blue/50 bg-muted-blue/20 text-light-grey'
-                          : 'border-brick-red/45 bg-brick-red/15 text-soft-grey'
-                      }`}
+                      className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${project.status === 'published'
+                        ? 'border-muted-blue/50 bg-muted-blue/20 text-light-grey'
+                        : 'border-brick-red/45 bg-brick-red/15 text-soft-grey'
+                        }`}
                     >
                       {project.status}
                     </span>
@@ -202,11 +200,10 @@ export function AdminProjects() {
                 <button
                   type="button"
                   onClick={() => handleTogglePublish(project)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold ${
-                    project.status === 'published'
-                      ? 'bg-muted-blue text-[#EAEAEA] hover:bg-muted-blue-hover'
-                      : 'bg-brick-red text-light-grey hover:bg-brick-red-hover'
-                  }`}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold ${project.status === 'published'
+                    ? 'bg-muted-blue text-[#EAEAEA] hover:bg-muted-blue-hover'
+                    : 'bg-brick-red text-light-grey hover:bg-brick-red-hover'
+                    }`}
                 >
                   {project.status === 'published' ? (
                     <>

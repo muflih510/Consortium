@@ -316,7 +316,7 @@ export function ProjectEditor() {
                 <img
                   src={coverImage}
                   alt="Cover preview"
-                  className="aspect-[16/10] w-full rounded-xl border border-muted-blue/30 object-cover"
+                  className="max-h-72 w-full rounded-xl border border-muted-blue/30 bg-surface p-2 object-contain"
                 />
               ) : (
                 <div className="flex aspect-[16/10] items-center justify-center rounded-xl border border-dashed border-muted-blue/30 bg-surface text-xs text-soft-grey">
