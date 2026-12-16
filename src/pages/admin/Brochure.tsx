@@ -130,6 +130,10 @@ export function AdminBrochure() {
     }
   };
 
+  const inputClass =
+    'mt-1.5 w-full rounded-xl border border-muted-blue/35 bg-surface px-4 py-2.5 text-sm text-light-grey';
+  const labelClass = 'text-xs font-semibold uppercase tracking-wider text-muted-blue';
+
   return (
     <AdminLayout
       title="Brochure Management"
@@ -137,52 +141,46 @@ export function AdminBrochure() {
     >
       <form
         onSubmit={handleSubmit}
-        className="rounded-2xl border border-[#C6A15B]/25 bg-[#35101D]/75 p-6 shadow-sm"
+        className="rounded-2xl border border-muted-blue/25 bg-card p-6 shadow-sm"
       >
-        <h2 className="font-display text-2xl font-semibold text-[#D8C49A]">
+        <h2 className="font-display text-2xl font-semibold text-light-grey">
           Upload New Campaign Brochure
         </h2>
 
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">
-              Brochure Title *
-            </label>
+            <label className={labelClass}>Brochure Title *</label>
             <input
               type="text"
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2.5 text-sm text-[#E9DFC9]"
+              className={inputClass}
             />
           </div>
           <div>
-            <label className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">
-              Download Filename
-            </label>
+            <label className={labelClass}>Download Filename</label>
             <input
               type="text"
               value={fileName}
               onChange={(e) => setFileName(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2.5 text-sm text-[#E9DFC9]"
+              className={inputClass}
             />
           </div>
 
           <div className="sm:col-span-2">
-            <label className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">
-              Description
-            </label>
+            <label className={labelClass}>Description</label>
             <textarea
               rows={2}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Overview of what is included in this edition..."
-              className="mt-1.5 w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2.5 text-sm text-[#E9DFC9]"
+              className={inputClass}
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#C6A15B] px-5 py-2.5 text-xs font-semibold text-[#211A1C] hover:bg-[#D8C49A]">
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-muted-blue px-5 py-2.5 text-xs font-semibold text-[#EAEAEA] hover:bg-muted-blue-hover">
               <Upload className="h-4 w-4" />
               {uploadPct !== null ? `Uploading PDF ${uploadPct}%` : 'Upload PDF to Cloudinary'}
               <input
@@ -197,25 +195,25 @@ export function AdminBrochure() {
               value={fileUrl}
               onChange={(e) => setFileUrl(e.target.value)}
               placeholder="Or paste public PDF URL..."
-              className="flex-1 rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2 text-xs text-[#E9DFC9]"
+              className="flex-1 rounded-xl border border-muted-blue/35 bg-surface px-4 py-2 text-xs text-light-grey"
             />
           </div>
         </div>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-          <label className="inline-flex items-center gap-2 text-sm font-medium text-[#E9DFC9]">
+          <label className="inline-flex items-center gap-2 text-sm font-medium text-light-grey">
             <input
               type="checkbox"
               checked={published}
               onChange={(e) => setPublished(e.target.checked)}
-              className="accent-[#C6A15B]"
+              className="accent-[#AB332E]"
             />
             Publish immediately as active public brochure
           </label>
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 rounded-full bg-[#C6A15B] px-6 py-2.5 text-xs font-semibold text-[#211A1C] hover:bg-[#D8C49A]"
+            className="inline-flex items-center gap-2 rounded-full bg-brick-red px-6 py-2.5 text-xs font-semibold text-light-grey hover:bg-brick-red-hover"
           >
             <Plus className="h-4 w-4" />
             {saving ? 'Saving...' : 'Save Brochure'}
@@ -225,19 +223,19 @@ export function AdminBrochure() {
 
       <div className="mt-8 space-y-3">
         {loading ? (
-          <div className="h-28 animate-pulse rounded-2xl bg-[#35101D]/60" />
+          <div className="h-28 animate-pulse rounded-2xl bg-card" />
         ) : brochures.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#C6A15B]/30 bg-[#35101D]/45 p-10 text-center text-sm text-[#D8C49A]/70">
+          <div className="rounded-2xl border border-dashed border-muted-blue/30 bg-surface p-10 text-center text-sm text-soft-grey">
             No brochure editions uploaded yet.
           </div>
         ) : (
           brochures.map((b) => (
             <div
               key={b.id}
-              className="flex flex-col justify-between gap-4 rounded-2xl border border-[#C6A15B]/25 bg-[#35101D]/75 p-5 sm:flex-row sm:items-center"
+              className="flex flex-col justify-between gap-4 rounded-2xl border border-muted-blue/25 bg-card p-5 sm:flex-row sm:items-center"
             >
               <div className="flex items-start gap-3.5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#C6A15B]/40 bg-[#211A1C] text-[#C6A15B]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-muted-blue/35 bg-surface text-brick-red">
                   <FileText className="h-5 w-5" />
                 </div>
                 <div>
@@ -245,21 +243,21 @@ export function AdminBrochure() {
                     <span
                       className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${
                         b.published
-                          ? 'border-[#C6A15B]/55 bg-[#211A1C] text-[#C6A15B]'
-                          : 'border-[#92764B]/40 bg-[#541B2B] text-[#D8C49A]'
+                          ? 'border-muted-blue/55 bg-muted-blue/20 text-light-grey'
+                          : 'border-light-grey/20 bg-surface text-soft-grey'
                       }`}
                     >
                       {b.published ? 'Active Public Brochure' : 'Archived'}
                     </span>
-                    <span className="font-mono-num text-[11px] text-[#D8C49A]/70">
+                    <span className="font-mono-num text-[11px] text-soft-grey">
                       {formatDateTime(b.createdAt)}
                     </span>
                   </div>
-                  <h3 className="mt-1 font-display text-2xl font-semibold text-[#D8C49A]">
+                  <h3 className="mt-1 font-display text-2xl font-semibold text-light-grey">
                     {b.title}
                   </h3>
                   {b.description && (
-                    <p className="mt-0.5 text-xs text-[#E9DFC9]/70">{b.description}</p>
+                    <p className="mt-0.5 text-xs text-soft-grey">{b.description}</p>
                   )}
                 </div>
               </div>
@@ -269,14 +267,14 @@ export function AdminBrochure() {
                   href={b.fileUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#C6A15B]/35 px-3 py-2 text-xs font-medium text-[#D8C49A] hover:bg-[#541B2B]"
+                  className="inline-flex items-center gap-1 rounded-lg border border-muted-blue/35 px-3 py-2 text-xs font-medium text-light-grey hover:bg-surface"
                 >
                   <ExternalLink className="h-3.5 w-3.5" /> View PDF
                 </a>
                 <button
                   type="button"
                   onClick={() => void handleToggle(b)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#C6A15B]/35 px-3 py-2 text-xs font-medium text-[#D8C49A] hover:bg-[#541B2B]"
+                  className="inline-flex items-center gap-1 rounded-lg border border-muted-blue/35 px-3 py-2 text-xs font-medium text-light-grey hover:bg-surface"
                 >
                   {b.published ? (
                     <>
@@ -291,7 +289,7 @@ export function AdminBrochure() {
                 <button
                   type="button"
                   onClick={() => void handleDelete(b)}
-                  className="rounded-lg border border-rose-400/35 p-2 text-rose-300 hover:bg-rose-950/60"
+                  className="rounded-lg border border-brick-red/40 p-2 text-brick-red hover:bg-brick-red hover:text-light-grey"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>

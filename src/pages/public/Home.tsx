@@ -118,7 +118,7 @@ export function Home() {
   }, [gallery, projects, settings.aboutImages, settings.heroImageUrl, settings.campaignName]);
 
   return (
-    <div className="min-h-screen bg-[#35101D]">
+    <div className="min-h-screen bg-canvas">
       <PublicNavbar />
 
       <main>

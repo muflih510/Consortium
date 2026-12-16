@@ -196,18 +196,18 @@ export function AdminGallery() {
       subtitle="Upload multiple live campaign photos via Cloudinary and publish to the public gallery"
     >
       {/* Multi-Photo Upload Panel */}
-      <section className="rounded-2xl border border-[#C6A15B]/25 bg-[#35101D]/75 p-6 shadow-sm">
+      <section className="rounded-2xl border border-muted-blue/25 bg-card p-6 shadow-sm">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h2 className="font-display text-2xl font-semibold text-[#D8C49A]">
+            <h2 className="font-display text-2xl font-semibold text-light-grey">
               Upload Multiple Photographs
             </h2>
-            <p className="text-xs text-[#E9DFC9]/70">
+            <p className="text-xs text-soft-grey">
               Select multiple images, preview, tag project & captions, then upload directly to
               Cloudinary.
             </p>
           </div>
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#C6A15B] px-5 py-2.5 text-xs font-semibold text-[#211A1C] transition hover:bg-[#D8C49A]">
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-brick-red px-5 py-2.5 text-xs font-semibold text-light-grey transition hover:bg-brick-red-hover">
             <ImagePlus className="h-4 w-4" />
             Select Photos
             <input
@@ -221,15 +221,15 @@ export function AdminGallery() {
         </div>
 
         {/* Batch defaults */}
-        <div className="mt-5 grid gap-4 rounded-xl border border-[#C6A15B]/20 bg-[#211A1C]/75 p-4 sm:grid-cols-3">
+        <div className="mt-5 grid gap-4 rounded-xl border border-light-grey/10 bg-surface p-4 sm:grid-cols-3">
           <div>
-            <label className="text-[11px] font-semibold uppercase tracking-wider text-[#C6A15B]">
+            <label className="text-[11px] font-semibold uppercase tracking-wider text-muted-blue">
               Default Project Tag
             </label>
             <select
               value={defaultProjectId}
               onChange={(e) => setDefaultProjectId(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[#92764B]/45 bg-[#35101D]/70 px-3 py-2 text-xs text-[#E9DFC9]"
+              className="mt-1 w-full rounded-lg border border-muted-blue/35 bg-canvas px-3 py-2 text-xs text-light-grey"
             >
               <option value="">General Campaign</option>
               {projects.map((p) => (
@@ -240,14 +240,14 @@ export function AdminGallery() {
             </select>
           </div>
           <div>
-            <label className="text-[11px] font-semibold uppercase tracking-wider text-[#C6A15B]">
+            <label className="text-[11px] font-semibold uppercase tracking-wider text-muted-blue">
               Default Category
             </label>
             <input
               list="gallery-cat-list"
               value={defaultCategory}
               onChange={(e) => setDefaultCategory(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[#92764B]/45 bg-[#35101D]/70 px-3 py-2 text-xs text-[#E9DFC9]"
+              className="mt-1 w-full rounded-lg border border-muted-blue/35 bg-canvas px-3 py-2 text-xs text-light-grey"
             />
             <datalist id="gallery-cat-list">
               {GALLERY_CATEGORY_SUGGESTIONS.map((c) => (
@@ -256,12 +256,12 @@ export function AdminGallery() {
             </datalist>
           </div>
           <div className="flex items-end">
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#C6A15B]/30 bg-[#35101D]/70 px-3.5 py-2 text-xs font-medium text-[#E9DFC9]">
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-muted-blue/35 bg-canvas px-3.5 py-2 text-xs font-medium text-light-grey">
               <input
                 type="checkbox"
                 checked={autoPublish}
                 onChange={(e) => setAutoPublish(e.target.checked)}
-                className="accent-[#C6A15B]"
+                className="accent-[#AB332E]"
               />
               Publish immediately after upload
             </label>
@@ -275,9 +275,9 @@ export function AdminGallery() {
               {queue.map((item) => (
                 <div
                   key={item.localId}
-                  className="overflow-hidden rounded-xl border border-[#C6A15B]/25 bg-[#211A1C]"
+                  className="overflow-hidden rounded-xl border border-muted-blue/30 bg-surface"
                 >
-                  <div className="relative aspect-[16/10] bg-[#541B2B]">
+                  <div className="relative aspect-[16/10] bg-canvas">
                     <img
                       src={item.previewUrl}
                       alt={item.caption}
@@ -287,14 +287,14 @@ export function AdminGallery() {
                       <button
                         type="button"
                         onClick={() => removeQueueItem(item.localId)}
-                        className="absolute top-2 right-2 rounded-full bg-black/70 p-1 text-[#E9DFC9] hover:bg-black"
+                        className="absolute top-2 right-2 rounded-full bg-black/75 p-1 text-light-grey hover:bg-black"
                         aria-label="Remove queued photo"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
                     )}
                     {item.status === 'done' && (
-                      <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-[#C6A15B] px-2.5 py-0.5 text-[10px] font-semibold text-[#211A1C]">
+                      <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-muted-blue px-2.5 py-0.5 text-[10px] font-semibold text-[#EAEAEA]">
                         <CheckCircle2 className="h-3 w-3" />
                         Uploaded
                       </span>
@@ -307,7 +307,7 @@ export function AdminGallery() {
                       value={item.caption}
                       onChange={(e) => updateQueueItem(item.localId, { caption: e.target.value })}
                       placeholder="Photo caption..."
-                      className="w-full rounded-lg border border-[#92764B]/40 bg-[#35101D]/60 px-2.5 py-1.5 text-xs text-[#E9DFC9]"
+                      className="w-full rounded-lg border border-muted-blue/30 bg-canvas px-2.5 py-1.5 text-xs text-light-grey"
                     />
                     <div className="grid grid-cols-2 gap-2">
                       <select
@@ -315,7 +315,7 @@ export function AdminGallery() {
                         onChange={(e) =>
                           updateQueueItem(item.localId, { projectId: e.target.value })
                         }
-                        className="rounded-lg border border-[#92764B]/40 bg-[#35101D]/60 px-2 py-1 text-[11px] text-[#E9DFC9]"
+                        className="rounded-lg border border-muted-blue/30 bg-canvas px-2 py-1 text-[11px] text-light-grey"
                       >
                         <option value="">General</option>
                         {projects.map((p) => (
@@ -331,26 +331,26 @@ export function AdminGallery() {
                           updateQueueItem(item.localId, { category: e.target.value })
                         }
                         placeholder="Category"
-                        className="rounded-lg border border-[#92764B]/40 bg-[#35101D]/60 px-2 py-1 text-[11px] text-[#E9DFC9]"
+                        className="rounded-lg border border-muted-blue/30 bg-canvas px-2 py-1 text-[11px] text-light-grey"
                       />
                     </div>
 
                     {item.status === 'uploading' && (
                       <div className="pt-1">
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#35101D]">
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-canvas">
                           <div
-                            className="h-full bg-[#C6A15B] transition-all"
+                            className="h-full bg-brick-red transition-all"
                             style={{ width: `${item.progress}%` }}
                           />
                         </div>
-                        <p className="font-mono-num mt-1 text-[10px] text-[#D8C49A]">
+                        <p className="font-mono-num mt-1 text-[10px] text-soft-grey">
                           Uploading {item.progress}%
                         </p>
                       </div>
                     )}
 
                     {item.error && (
-                      <p className="text-[11px] font-medium text-rose-300">{item.error}</p>
+                      <p className="text-[11px] font-medium text-brick-red">{item.error}</p>
                     )}
                   </div>
                 </div>
@@ -365,7 +365,7 @@ export function AdminGallery() {
                   queue.forEach((q) => URL.revokeObjectURL(q.previewUrl));
                   setQueue([]);
                 }}
-                className="rounded-full border border-[#C6A15B]/45 px-4 py-2 text-xs font-semibold text-[#D8C49A]"
+                className="rounded-full bg-muted-blue px-4 py-2 text-xs font-semibold text-[#EAEAEA]"
               >
                 Clear Queue
               </button>
@@ -373,7 +373,7 @@ export function AdminGallery() {
                 type="button"
                 disabled={uploadingBatch}
                 onClick={() => void handleUploadAll()}
-                className="inline-flex items-center gap-2 rounded-full bg-[#C6A15B] px-6 py-2.5 text-xs font-semibold text-[#211A1C] shadow-sm hover:bg-[#D8C49A] disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-full bg-brick-red px-6 py-2.5 text-xs font-semibold text-light-grey shadow-sm hover:bg-brick-red-hover disabled:opacity-50"
               >
                 <Upload className="h-4 w-4" />
                 {uploadingBatch ? 'Uploading Batch...' : 'Upload to Cloudinary & Save'}
@@ -386,13 +386,13 @@ export function AdminGallery() {
       {/* Published & Saved Photos */}
       <section className="mt-8">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
-          <h2 className="font-display text-2xl font-semibold text-[#D8C49A]">
+          <h2 className="font-display text-2xl font-semibold text-light-grey">
             Uploaded Photographs ({visiblePhotos.length})
           </h2>
           <select
             value={filterProjectId}
             onChange={(e) => setFilterProjectId(e.target.value)}
-            className="rounded-full border border-[#C6A15B]/35 bg-[#35101D] px-4 py-2 text-xs font-medium text-[#E9DFC9]"
+            className="rounded-full border border-muted-blue/35 bg-card px-4 py-2 text-xs font-medium text-light-grey"
           >
             <option value="ALL">All Projects</option>
             {projects.map((p) => (
@@ -406,11 +406,11 @@ export function AdminGallery() {
         {loading ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="aspect-square animate-pulse rounded-2xl bg-[#35101D]/60" />
+              <div key={n} className="aspect-square animate-pulse rounded-2xl bg-card" />
             ))}
           </div>
         ) : visiblePhotos.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#C6A15B]/30 bg-[#35101D]/45 p-12 text-center text-sm text-[#D8C49A]/70">
+          <div className="rounded-2xl border border-dashed border-muted-blue/30 bg-surface p-12 text-center text-sm text-soft-grey">
             No gallery photos found. Use "Select Photos" above to upload.
           </div>
         ) : (
@@ -418,9 +418,9 @@ export function AdminGallery() {
             {visiblePhotos.map((photo) => (
               <div
                 key={photo.id}
-                className="overflow-hidden rounded-2xl border border-[#C6A15B]/25 bg-[#35101D]/75 shadow-sm"
+                className="overflow-hidden rounded-2xl border border-muted-blue/25 bg-card shadow-sm"
               >
-                <div className="relative aspect-[4/3] bg-[#211A1C]">
+                <div className="relative aspect-[4/3] bg-surface">
                   <img
                     src={cloudinaryOptimize(photo.imageUrl, 600)}
                     alt={photo.caption}
@@ -430,8 +430,8 @@ export function AdminGallery() {
                   <span
                     className={`absolute top-2.5 left-2.5 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${
                       photo.published
-                        ? 'border-[#C6A15B]/60 bg-[#211A1C]/90 text-[#C6A15B]'
-                        : 'border-[#92764B]/50 bg-[#541B2B]/90 text-[#D8C49A]'
+                        ? 'border-muted-blue/60 bg-canvas/90 text-muted-blue'
+                        : 'border-brick-red/55 bg-canvas/90 text-brick-red'
                     }`}
                   >
                     {photo.published ? 'Published' : 'Hidden'}
@@ -439,11 +439,11 @@ export function AdminGallery() {
                 </div>
 
                 <div className="p-4">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#C6A15B]">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-blue">
                     {photo.category}
                   </span>
                   {photo.projectTitle && (
-                    <p className="truncate text-[11px] text-[#D8C49A]/75">{photo.projectTitle}</p>
+                    <p className="truncate text-[11px] text-soft-grey">{photo.projectTitle}</p>
                   )}
 
                   {editingId === photo.id ? (
@@ -452,27 +452,27 @@ export function AdminGallery() {
                         type="text"
                         value={editingCaption}
                         onChange={(e) => setEditingCaption(e.target.value)}
-                        className="flex-1 rounded-lg border border-[#92764B]/45 bg-[#211A1C] px-2 py-1 text-xs text-[#E9DFC9]"
+                        className="flex-1 rounded-lg border border-muted-blue/35 bg-surface px-2 py-1 text-xs text-light-grey"
                       />
                       <button
                         type="button"
                         onClick={() => void handleSaveCaption(photo.id)}
-                        className="rounded-lg bg-[#C6A15B] px-2.5 py-1 text-xs font-semibold text-[#211A1C]"
+                        className="rounded-lg bg-brick-red px-2.5 py-1 text-xs font-semibold text-light-grey"
                       >
                         Save
                       </button>
                     </div>
                   ) : (
-                    <p className="mt-1.5 line-clamp-2 text-xs font-medium text-[#E9DFC9]">
+                    <p className="mt-1.5 line-clamp-2 text-xs font-medium text-light-grey">
                       {photo.caption || 'Untitled photograph'}
                     </p>
                   )}
 
-                  <div className="mt-4 flex items-center justify-between border-t border-[#C6A15B]/15 pt-3">
+                  <div className="mt-4 flex items-center justify-between border-t border-light-grey/10 pt-3">
                     <button
                       type="button"
                       onClick={() => void handleTogglePublish(photo)}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#D8C49A] hover:text-[#C6A15B]"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-muted-blue hover:text-light-grey"
                     >
                       {photo.published ? (
                         <>
@@ -492,7 +492,7 @@ export function AdminGallery() {
                           setEditingId(photo.id);
                           setEditingCaption(photo.caption || '');
                         }}
-                        className="rounded p-1 text-[#D8C49A]/75 hover:bg-[#541B2B]"
+                        className="rounded p-1 text-soft-grey hover:bg-surface"
                         title="Edit caption"
                       >
                         <Edit3 className="h-3.5 w-3.5" />
@@ -500,7 +500,7 @@ export function AdminGallery() {
                       <button
                         type="button"
                         onClick={() => void handleDelete(photo)}
-                        className="rounded p-1 text-rose-300 hover:bg-rose-950/60"
+                        className="rounded p-1 text-brick-red hover:bg-brick-red hover:text-light-grey"
                         title="Delete photo"
                       >
                         <Trash2 className="h-3.5 w-3.5" />

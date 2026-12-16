@@ -46,7 +46,7 @@ export function AdminLogin() {
   };
 
   return (
-    <div className="bg-editorial-grid flex min-h-screen flex-col justify-center bg-gradient-to-b from-[#541B2B] via-[#35101D] to-[#211A1C] px-4 py-12 text-[#E9DFC9]">
+    <div className="bg-editorial-grid flex min-h-screen flex-col justify-center bg-canvas px-4 py-12 text-light-grey">
       <div className="mx-auto w-full max-w-md">
         <div className="mb-8 flex items-center justify-between">
           <ConsortiumLogo
@@ -57,25 +57,25 @@ export function AdminLogin() {
           />
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#D8C49A]/80 transition hover:text-[#C6A15B]"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-soft-grey transition hover:text-muted-blue"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Public Site
           </Link>
         </div>
 
-        <div className="rounded-3xl border border-[#C6A15B]/35 bg-[#211A1C]/90 p-8 shadow-2xl backdrop-blur-md">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#C6A15B]/35 bg-[#35101D] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C6A15B]">
-            <ShieldCheck className="h-3.5 w-3.5" />
+        <div className="rounded-3xl border border-muted-blue/35 bg-card p-8 shadow-2xl backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 rounded-full border border-muted-blue/35 bg-surface px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-blue">
+            <ShieldCheck className="h-3.5 w-3.5 text-brick-red" />
             Admin Portal
           </div>
 
-          <h1 className="mt-4 font-display text-4xl font-semibold text-[#D8C49A]">
+          <h1 className="mt-4 font-display text-4xl font-semibold text-light-grey">
             Campaign Control Sign In
           </h1>
-          <p className="mt-2 text-xs leading-relaxed text-[#E9DFC9]/70">
+          <p className="mt-2 text-xs leading-relaxed text-soft-grey">
             Restricted to authorized CONSORTIUM 30 administrators registered in Firebase Auth &
-            Firestore <code className="text-[#D8C49A]">adminUsers</code>.
+            Firestore <code className="text-light-grey">adminUsers</code>.
           </p>
 
           {!isFirebaseConfigured && (
@@ -85,8 +85,8 @@ export function AdminLogin() {
           )}
 
           {error && (
-            <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-rose-400/40 bg-rose-950/60 p-3.5 text-xs text-rose-100">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
+            <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-brick-red/50 bg-brick-red/15 p-3.5 text-xs text-light-grey">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-brick-red" />
               <span>{error}</span>
             </div>
           )}
@@ -95,7 +95,7 @@ export function AdminLogin() {
             <div>
               <label
                 htmlFor="admin-email"
-                className="block text-xs font-semibold uppercase tracking-wider text-[#C6A15B]"
+                className="block text-xs font-semibold uppercase tracking-wider text-muted-blue"
               >
                 Admin Email
               </label>
@@ -106,14 +106,14 @@ export function AdminLogin() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@consortium30.org"
-                className="mt-2 w-full rounded-xl border border-[#92764B]/45 bg-[#35101D]/70 px-4 py-3 text-sm text-[#E9DFC9] placeholder:text-[#D8C49A]/40 focus:border-[#C6A15B] focus:outline-none"
+                className="mt-2 w-full rounded-xl border border-muted-blue/35 bg-surface px-4 py-3 text-sm text-light-grey placeholder:text-soft-grey/45 focus:border-muted-blue focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="admin-password"
-                className="block text-xs font-semibold uppercase tracking-wider text-[#C6A15B]"
+                className="block text-xs font-semibold uppercase tracking-wider text-muted-blue"
               >
                 Password
               </label>
@@ -124,14 +124,14 @@ export function AdminLogin() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="mt-2 w-full rounded-xl border border-[#92764B]/45 bg-[#35101D]/70 px-4 py-3 text-sm text-[#E9DFC9] placeholder:text-[#D8C49A]/40 focus:border-[#C6A15B] focus:outline-none"
+                className="mt-2 w-full rounded-xl border border-muted-blue/35 bg-surface px-4 py-3 text-sm text-light-grey placeholder:text-soft-grey/45 focus:border-muted-blue focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting || !isFirebaseConfigured}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#C6A15B] px-6 py-3.5 text-sm font-semibold text-[#211A1C] shadow-lg transition hover:bg-[#D8C49A] disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-brick-red px-6 py-3.5 text-sm font-semibold text-light-grey shadow-lg transition hover:bg-brick-red-hover disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Lock className="h-4 w-4" />
               {submitting ? 'Authenticating...' : 'Sign In to Dashboard'}

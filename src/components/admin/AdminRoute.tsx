@@ -8,7 +8,7 @@ export function AdminRoute({ children }: { children: ReactNode }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#35101D] pt-20">
+      <div className="min-h-screen bg-canvas pt-20">
         <PageLoader label="Verifying Administrator Session..." />
       </div>
     );

@@ -91,7 +91,7 @@ export function RegistrationFieldBuilder({ fields, onChange }: RegistrationField
     <div className="space-y-6">
       {/* Quick Presets */}
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted-blue">
           Quick-Add Standard Optional Fields
         </p>
         <div className="mt-2.5 flex flex-wrap gap-2">
@@ -105,8 +105,8 @@ export function RegistrationFieldBuilder({ fields, onChange }: RegistrationField
                 onClick={() => addPreset(preset)}
                 className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
                   exists
-                    ? 'cursor-not-allowed border-[#92764B]/20 bg-[#211A1C]/50 text-[#D8C49A]/35'
-                    : 'border-[#C6A15B]/40 bg-[#211A1C] text-[#D8C49A] hover:border-[#C6A15B] hover:bg-[#C6A15B] hover:text-[#211A1C]'
+                    ? 'cursor-not-allowed border-light-grey/10 bg-surface text-soft-grey/40'
+                    : 'border-muted-blue/45 bg-surface text-light-grey hover:border-muted-blue hover:bg-muted-blue hover:text-[#EAEAEA]'
                 }`}
               >
                 <Plus className="h-3 w-3" />
@@ -122,28 +122,28 @@ export function RegistrationFieldBuilder({ fields, onChange }: RegistrationField
         {fields.map((field, index) => (
           <div
             key={field.id}
-            className="rounded-xl border border-[#C6A15B]/25 bg-[#211A1C]/80 p-4"
+            className="rounded-xl border border-muted-blue/25 bg-surface p-4"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono-num rounded bg-[#C6A15B] px-2 py-0.5 text-[10px] font-semibold uppercase text-[#211A1C]">
+                <span className="font-mono-num rounded bg-muted-blue px-2 py-0.5 text-[10px] font-semibold uppercase text-[#EAEAEA]">
                   {field.type}
                 </span>
-                <span className="text-sm font-semibold text-[#D8C49A]">{field.label}</span>
+                <span className="text-sm font-semibold text-light-grey">{field.label}</span>
                 {field.isCore && (
-                  <span className="rounded-full border border-[#C6A15B]/30 bg-[#35101D] px-2 py-0.5 text-[10px] font-medium text-[#D8C49A]/85">
+                  <span className="rounded-full border border-muted-blue/30 bg-card px-2 py-0.5 text-[10px] font-medium text-soft-grey">
                     Default Field
                   </span>
                 )}
               </div>
 
               <div className="flex items-center gap-2">
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#C6A15B]/30 bg-[#35101D] px-3 py-1 text-xs font-medium text-[#E9DFC9]">
+                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-muted-blue/30 bg-card px-3 py-1 text-xs font-medium text-light-grey">
                   <input
                     type="checkbox"
                     checked={field.required}
                     onChange={(e) => updateField(field.id, { required: e.target.checked })}
-                    className="accent-[#C6A15B]"
+                    className="accent-[#AB332E]"
                   />
                   Required
                 </label>
@@ -152,7 +152,7 @@ export function RegistrationFieldBuilder({ fields, onChange }: RegistrationField
                   type="button"
                   onClick={() => moveField(index, -1)}
                   disabled={index === 0}
-                  className="rounded-lg border border-[#C6A15B]/25 bg-[#35101D] p-1.5 text-[#D8C49A] disabled:opacity-35"
+                  className="rounded-lg border border-muted-blue/25 bg-card p-1.5 text-light-grey disabled:opacity-35"
                   aria-label="Move field up"
                 >
                   <ArrowUp className="h-3.5 w-3.5" />
@@ -161,7 +161,7 @@ export function RegistrationFieldBuilder({ fields, onChange }: RegistrationField
                   type="button"
                   onClick={() => moveField(index, 1)}
                   disabled={index === fields.length - 1}
-                  className="rounded-lg border border-[#C6A15B]/25 bg-[#35101D] p-1.5 text-[#D8C49A] disabled:opacity-35"
+                  className="rounded-lg border border-muted-blue/25 bg-card p-1.5 text-light-grey disabled:opacity-35"
                   aria-label="Move field down"
                 >
                   <ArrowDown className="h-3.5 w-3.5" />
@@ -169,7 +169,7 @@ export function RegistrationFieldBuilder({ fields, onChange }: RegistrationField
                 <button
                   type="button"
                   onClick={() => removeField(field.id)}
-                  className="rounded-lg border border-rose-400/35 bg-rose-950/40 p-1.5 text-rose-300 hover:bg-rose-900/60"
+                  className="rounded-lg border border-brick-red/40 bg-brick-red/15 p-1.5 text-brick-red hover:bg-brick-red hover:text-light-grey"
                   aria-label="Remove field"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
@@ -179,18 +179,18 @@ export function RegistrationFieldBuilder({ fields, onChange }: RegistrationField
 
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="text-[11px] font-medium text-[#D8C49A]/75">Field Label</label>
+                <label className="text-[11px] font-medium text-soft-grey">Field Label</label>
                 <input
                   type="text"
                   value={field.label}
                   onChange={(e) => updateField(field.id, { label: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-[#92764B]/40 bg-[#35101D]/60 px-3 py-1.5 text-xs text-[#E9DFC9]"
+                  className="mt-1 w-full rounded-lg border border-muted-blue/30 bg-canvas px-3 py-1.5 text-xs text-light-grey"
                 />
               </div>
 
               {field.type === 'dropdown' || field.type === 'radio' ? (
                 <div>
-                  <label className="text-[11px] font-medium text-[#D8C49A]/75">
+                  <label className="text-[11px] font-medium text-soft-grey">
                     Options (comma-separated)
                   </label>
                   <input
@@ -204,19 +204,19 @@ export function RegistrationFieldBuilder({ fields, onChange }: RegistrationField
                           .filter(Boolean),
                       })
                     }
-                    className="mt-1 w-full rounded-lg border border-[#92764B]/40 bg-[#35101D]/60 px-3 py-1.5 text-xs text-[#E9DFC9]"
+                    className="mt-1 w-full rounded-lg border border-muted-blue/30 bg-canvas px-3 py-1.5 text-xs text-light-grey"
                   />
                 </div>
               ) : (
                 <div>
-                  <label className="text-[11px] font-medium text-[#D8C49A]/75">
+                  <label className="text-[11px] font-medium text-soft-grey">
                     Placeholder Hint
                   </label>
                   <input
                     type="text"
                     value={field.placeholder || ''}
                     onChange={(e) => updateField(field.id, { placeholder: e.target.value })}
-                    className="mt-1 w-full rounded-lg border border-[#92764B]/40 bg-[#35101D]/60 px-3 py-1.5 text-xs text-[#E9DFC9]"
+                    className="mt-1 w-full rounded-lg border border-muted-blue/30 bg-canvas px-3 py-1.5 text-xs text-light-grey"
                   />
                 </div>
               )}
@@ -226,8 +226,8 @@ export function RegistrationFieldBuilder({ fields, onChange }: RegistrationField
       </div>
 
       {/* Add Custom Field Form */}
-      <div className="rounded-xl border border-dashed border-[#C6A15B]/35 bg-[#211A1C]/60 p-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">
+      <div className="rounded-xl border border-dashed border-muted-blue/35 bg-surface p-4">
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted-blue">
           Add Custom Field
         </p>
         <div className="mt-3 grid gap-3 sm:grid-cols-12">
@@ -237,14 +237,14 @@ export function RegistrationFieldBuilder({ fields, onChange }: RegistrationField
               value={newLabel}
               onChange={(e) => setNewLabel(e.target.value)}
               placeholder="Field Label (e.g., T-Shirt Size)"
-              className="w-full rounded-lg border border-[#92764B]/45 bg-[#35101D]/60 px-3 py-2 text-xs text-[#E9DFC9] placeholder:text-[#D8C49A]/40"
+              className="w-full rounded-lg border border-muted-blue/35 bg-canvas px-3 py-2 text-xs text-light-grey placeholder:text-soft-grey/45"
             />
           </div>
           <div className="sm:col-span-3">
             <select
               value={newType}
               onChange={(e) => setNewType(e.target.value as RegistrationFieldType)}
-              className="w-full rounded-lg border border-[#92764B]/45 bg-[#35101D]/60 px-3 py-2 text-xs text-[#E9DFC9]"
+              className="w-full rounded-lg border border-muted-blue/35 bg-canvas px-3 py-2 text-xs text-light-grey"
             >
               {FIELD_TYPES.map((ft) => (
                 <option key={ft.value} value={ft.value}>
@@ -260,7 +260,7 @@ export function RegistrationFieldBuilder({ fields, onChange }: RegistrationField
                 value={newOptions}
                 onChange={(e) => setNewOptions(e.target.value)}
                 placeholder="Options: S, M, L, XL"
-                className="w-full rounded-lg border border-[#92764B]/45 bg-[#35101D]/60 px-3 py-2 text-xs text-[#E9DFC9] placeholder:text-[#D8C49A]/40"
+                className="w-full rounded-lg border border-muted-blue/35 bg-canvas px-3 py-2 text-xs text-light-grey placeholder:text-soft-grey/45"
               />
             ) : (
               <input
@@ -268,24 +268,24 @@ export function RegistrationFieldBuilder({ fields, onChange }: RegistrationField
                 value={newPlaceholder}
                 onChange={(e) => setNewPlaceholder(e.target.value)}
                 placeholder="Optional placeholder"
-                className="w-full rounded-lg border border-[#92764B]/45 bg-[#35101D]/60 px-3 py-2 text-xs text-[#E9DFC9] placeholder:text-[#D8C49A]/40"
+                className="w-full rounded-lg border border-muted-blue/35 bg-canvas px-3 py-2 text-xs text-light-grey placeholder:text-soft-grey/45"
               />
             )}
           </div>
           <div className="flex items-center justify-between gap-2 sm:col-span-2">
-            <label className="inline-flex items-center gap-1 text-xs text-[#E9DFC9]">
+            <label className="inline-flex items-center gap-1 text-xs text-light-grey">
               <input
                 type="checkbox"
                 checked={newRequired}
                 onChange={(e) => setNewRequired(e.target.checked)}
-                className="accent-[#C6A15B]"
+                className="accent-[#AB332E]"
               />
               Req
             </label>
             <button
               type="button"
               onClick={addCustomField}
-              className="inline-flex items-center gap-1 rounded-lg bg-[#C6A15B] px-3 py-2 text-xs font-semibold text-[#211A1C] hover:bg-[#D8C49A]"
+              className="inline-flex items-center gap-1 rounded-lg bg-brick-red px-3 py-2 text-xs font-semibold text-light-grey hover:bg-brick-red-hover"
             >
               <Plus className="h-3.5 w-3.5" />
               Add

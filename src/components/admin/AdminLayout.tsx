@@ -55,9 +55,9 @@ export function AdminLayout({
   };
 
   const navContent = (
-    <div className="flex h-full flex-col justify-between border-r border-[#C6A15B]/20 bg-[#35101D] text-[#E9DFC9]">
+    <div className="flex h-full flex-col justify-between border-r border-muted-blue/20 bg-surface text-light-grey">
       <div>
-        <div className="flex items-center justify-between border-b border-[#C6A15B]/20 px-5 py-5">
+        <div className="flex items-center justify-between border-b border-light-grey/10 px-5 py-5">
           <Link to="/admin/dashboard" onClick={() => setSidebarOpen(false)}>
             <ConsortiumLogo
               size="sm"
@@ -69,7 +69,7 @@ export function AdminLayout({
           <button
             type="button"
             onClick={() => setSidebarOpen(false)}
-            className="rounded-lg p-1.5 text-[#D8C49A]/75 hover:bg-[#541B2B] lg:hidden"
+            className="rounded-lg p-1.5 text-soft-grey hover:bg-card lg:hidden"
             aria-label="Close sidebar"
           >
             <X className="h-5 w-5" />
@@ -87,8 +87,8 @@ export function AdminLayout({
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
                     isActive
-                      ? 'bg-[#C6A15B] font-semibold text-[#211A1C] shadow-sm'
-                      : 'text-[#D8C49A]/80 hover:bg-[#541B2B]/75 hover:text-[#E9DFC9]'
+                      ? 'bg-brick-red font-semibold text-light-grey shadow-sm'
+                      : 'text-soft-grey hover:bg-card hover:text-light-grey'
                   }`
                 }
               >
@@ -100,19 +100,19 @@ export function AdminLayout({
         </nav>
       </div>
 
-      <div className="border-t border-[#C6A15B]/20 p-4">
-        <div className="mb-3 rounded-xl border border-[#C6A15B]/20 bg-[#211A1C]/75 px-3.5 py-2.5">
-          <p className="truncate text-xs font-semibold text-[#D8C49A]">
+      <div className="border-t border-light-grey/10 p-4">
+        <div className="mb-3 rounded-xl border border-muted-blue/25 bg-card px-3.5 py-2.5">
+          <p className="truncate text-xs font-semibold text-light-grey">
             {adminProfile?.name || 'Administrator'}
           </p>
-          <p className="truncate text-[11px] text-[#E9DFC9]/70">{adminProfile?.email}</p>
+          <p className="truncate text-[11px] text-soft-grey">{adminProfile?.email}</p>
         </div>
 
         <div className="flex items-center gap-2">
           <Link
             to="/"
             target="_blank"
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#C6A15B]/35 px-3 py-2 text-xs font-medium text-[#D8C49A] transition hover:border-[#C6A15B] hover:bg-[#541B2B]/60"
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-muted-blue px-3 py-2 text-xs font-semibold text-[#EAEAEA] transition hover:bg-muted-blue-hover"
           >
             <ExternalLink className="h-3.5 w-3.5" />
             Public Site
@@ -120,7 +120,7 @@ export function AdminLayout({
           <button
             type="button"
             onClick={handleLogout}
-            className="flex items-center justify-center gap-1.5 rounded-lg border border-rose-400/35 bg-rose-950/50 px-3 py-2 text-xs font-medium text-rose-200 transition hover:bg-rose-900/70"
+            className="flex items-center justify-center gap-1.5 rounded-lg border border-brick-red/50 bg-brick-red/20 px-3 py-2 text-xs font-medium text-light-grey transition hover:bg-brick-red"
           >
             <LogOut className="h-3.5 w-3.5" />
             Logout
@@ -131,7 +131,7 @@ export function AdminLayout({
   );
 
   return (
-    <div className="min-h-screen bg-[#211A1C] text-[#E9DFC9]">
+    <div className="min-h-screen bg-canvas text-light-grey">
       {/* Desktop Fixed Sidebar */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 lg:block">{navContent}</aside>
 
@@ -148,22 +148,22 @@ export function AdminLayout({
 
       {/* Main Content */}
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-20 border-b border-[#C6A15B]/20 bg-[#35101D]/90 px-4 py-4 backdrop-blur-md sm:px-8">
+        <header className="sticky top-0 z-20 border-b border-muted-blue/20 bg-surface/90 px-4 py-4 backdrop-blur-md sm:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setSidebarOpen(true)}
-                className="rounded-lg border border-[#C6A15B]/35 p-2 text-[#E9DFC9] hover:bg-[#541B2B] lg:hidden"
+                className="rounded-lg border border-muted-blue/35 p-2 text-light-grey hover:bg-card lg:hidden"
                 aria-label="Open menu"
               >
                 <Menu className="h-5 w-5" />
               </button>
               <div>
-                <h1 className="font-display text-2xl font-semibold text-[#D8C49A] sm:text-3xl">
+                <h1 className="font-display text-2xl font-semibold text-light-grey sm:text-3xl">
                   {title}
                 </h1>
-                {subtitle && <p className="text-xs text-[#E9DFC9]/70 sm:text-sm">{subtitle}</p>}
+                {subtitle && <p className="text-xs text-soft-grey sm:text-sm">{subtitle}</p>}
               </div>
             </div>
 

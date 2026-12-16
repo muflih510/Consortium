@@ -54,34 +54,31 @@ export function GallerySection({ photos, projects, loading }: GallerySectionProp
   const activePhoto = activeIndex !== null ? filtered[activeIndex] : null;
 
   return (
-    <section
-      id="gallery"
-      className="bg-gradient-to-b from-[#35101D] to-[#461626] py-24 text-[#E9DFC9]"
-    >
+    <section id="gallery" className="bg-surface py-24 text-light-grey">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#C6A15B]">
+            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-blue">
               Visual Archive
             </span>
-            <h2 className="mt-3 font-display text-4xl font-semibold text-[#D8C49A] sm:text-5xl">
+            <h2 className="mt-3 font-display text-4xl font-semibold text-light-grey sm:text-5xl">
               Live Photo Gallery
             </h2>
-            <p className="mt-3 max-w-xl text-sm text-[#E9DFC9]/75">
+            <p className="mt-3 max-w-xl text-sm text-soft-grey">
               Moments captured across sessions, workshops, and celebrations of CONSORTIUM 30.
             </p>
           </div>
 
           {projectOptions.length > 0 && (
             <div className="flex items-center gap-2">
-              <label htmlFor="gallery-project-filter" className="text-xs font-medium text-[#D8C49A]">
+              <label htmlFor="gallery-project-filter" className="text-xs font-medium text-soft-grey">
                 Project:
               </label>
               <select
                 id="gallery-project-filter"
                 value={selectedProjectId}
                 onChange={(e) => setSelectedProjectId(e.target.value)}
-                className="rounded-full border border-[#C6A15B]/35 bg-[#211A1C] px-4 py-2 text-xs font-medium text-[#E9DFC9] focus:border-[#C6A15B] focus:outline-none"
+                className="rounded-full border border-muted-blue/35 bg-card px-4 py-2 text-xs font-medium text-light-grey focus:border-muted-blue focus:outline-none"
               >
                 <option value="ALL">All Projects</option>
                 {projectOptions.map((p) => (
@@ -103,8 +100,8 @@ export function GallerySection({ photos, projects, loading }: GallerySectionProp
                 onClick={() => setSelectedCategory(cat)}
                 className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                   selectedCategory === cat
-                    ? 'bg-[#C6A15B] text-[#211A1C]'
-                    : 'border border-[#C6A15B]/30 bg-[#211A1C]/60 text-[#D8C49A] hover:border-[#C6A15B]'
+                    ? 'bg-brick-red text-light-grey'
+                    : 'border border-muted-blue/30 bg-card text-soft-grey hover:border-muted-blue hover:text-light-grey'
                 }`}
               >
                 {cat}
@@ -116,14 +113,14 @@ export function GallerySection({ photos, projects, loading }: GallerySectionProp
         {loading ? (
           <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
             {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="aspect-[4/5] animate-pulse rounded-2xl bg-[#211A1C]/70" />
+              <div key={n} className="aspect-[4/5] animate-pulse rounded-2xl bg-card" />
             ))}
           </div>
         ) : filtered.length === 0 ? (
-          <div className="mt-10 rounded-2xl border border-dashed border-[#C6A15B]/30 bg-[#211A1C]/50 p-12 text-center">
-            <Camera className="mx-auto h-8 w-8 text-[#C6A15B]/60" />
-            <p className="mt-3 font-display text-2xl text-[#D8C49A]">Gallery Awaits Moments</p>
-            <p className="mt-1 text-sm text-[#E9DFC9]/70">
+          <div className="mt-10 rounded-2xl border border-dashed border-muted-blue/30 bg-card p-12 text-center">
+            <Camera className="mx-auto h-8 w-8 text-muted-blue/70" />
+            <p className="mt-3 font-display text-2xl text-light-grey">Gallery Awaits Moments</p>
+            <p className="mt-1 text-sm text-soft-grey">
               Photographs uploaded and published from the Admin Live Gallery module will appear
               here.
             </p>
@@ -138,7 +135,7 @@ export function GallerySection({ photos, projects, loading }: GallerySectionProp
                 viewport={{ once: true }}
                 transition={{ duration: 0.4 }}
                 onClick={() => setActiveIndex(index)}
-                className="group relative cursor-pointer break-inside-avoid overflow-hidden rounded-2xl border border-[#C6A15B]/25 bg-[#211A1C]"
+                className="group relative cursor-pointer break-inside-avoid overflow-hidden rounded-2xl border border-muted-blue/25 bg-card"
               >
                 <img
                   src={cloudinaryOptimize(photo.imageUrl, 900)}
@@ -146,20 +143,20 @@ export function GallerySection({ photos, projects, loading }: GallerySectionProp
                   loading="lazy"
                   className="w-full object-cover transition duration-500 group-hover:scale-105 group-hover:opacity-85"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#35101D]/90 via-transparent to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 text-[#E9DFC9] opacity-0 transition duration-300 group-hover:opacity-100">
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-canvas/90 via-transparent to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 text-light-grey opacity-0 transition duration-300 group-hover:opacity-100">
                   <div>
-                    <span className="text-[10px] font-semibold uppercase tracking-widest text-[#C6A15B]">
+                    <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-blue">
                       {photo.category || 'Campaign'}
                     </span>
                     {photo.caption && (
                       <p className="mt-0.5 text-sm font-medium leading-snug">{photo.caption}</p>
                     )}
-                    <p className="font-mono-num mt-1 text-[10px] text-[#D8C49A]/75">
+                    <p className="font-mono-num mt-1 text-[10px] text-soft-grey">
                       {formatDate(photo.createdAt, '')}
                     </p>
                   </div>
-                  <Maximize2 className="h-4 w-4 shrink-0 text-[#C6A15B]" />
+                  <Maximize2 className="h-4 w-4 shrink-0 text-brick-red" />
                 </div>
               </motion.figure>
             ))}
@@ -174,13 +171,13 @@ export function GallerySection({ photos, projects, loading }: GallerySectionProp
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#211A1C]/95 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-canvas/95 p-4 backdrop-blur-md"
             onClick={() => setActiveIndex(null)}
           >
             <button
               type="button"
               onClick={() => setActiveIndex(null)}
-              className="absolute top-5 right-5 rounded-full border border-[#C6A15B]/40 bg-[#35101D]/80 p-2.5 text-[#E9DFC9] transition hover:border-[#C6A15B] hover:text-[#C6A15B]"
+              className="absolute top-5 right-5 rounded-full border border-muted-blue/40 bg-card p-2.5 text-light-grey transition hover:border-brick-red hover:text-brick-red"
               aria-label="Close preview"
             >
               <X className="h-5 w-5" />
@@ -194,7 +191,7 @@ export function GallerySection({ photos, projects, loading }: GallerySectionProp
                     e.stopPropagation();
                     setActiveIndex((activeIndex - 1 + filtered.length) % filtered.length);
                   }}
-                  className="absolute left-4 rounded-full border border-[#C6A15B]/40 bg-[#35101D]/80 p-3 text-[#E9DFC9] transition hover:border-[#C6A15B] hover:text-[#C6A15B]"
+                  className="absolute left-4 rounded-full border border-muted-blue/40 bg-card p-3 text-light-grey transition hover:border-brick-red hover:text-brick-red"
                   aria-label="Previous photo"
                 >
                   <ChevronLeft className="h-5 w-5" />
@@ -205,7 +202,7 @@ export function GallerySection({ photos, projects, loading }: GallerySectionProp
                     e.stopPropagation();
                     setActiveIndex((activeIndex + 1) % filtered.length);
                   }}
-                  className="absolute right-4 rounded-full border border-[#C6A15B]/40 bg-[#35101D]/80 p-3 text-[#E9DFC9] transition hover:border-[#C6A15B] hover:text-[#C6A15B]"
+                  className="absolute right-4 rounded-full border border-muted-blue/40 bg-card p-3 text-light-grey transition hover:border-brick-red hover:text-brick-red"
                   aria-label="Next photo"
                 >
                   <ChevronRight className="h-5 w-5" />
@@ -220,13 +217,13 @@ export function GallerySection({ photos, projects, loading }: GallerySectionProp
               <img
                 src={cloudinaryOptimize(activePhoto.imageUrl, 1600)}
                 alt={activePhoto.caption || 'Gallery preview'}
-                className="mx-auto max-h-[78vh] rounded-xl border border-[#C6A15B]/25 object-contain shadow-2xl"
+                className="mx-auto max-h-[78vh] rounded-xl border border-muted-blue/30 object-contain shadow-2xl"
               />
-              <div className="mt-4 text-[#E9DFC9]">
+              <div className="mt-4 text-light-grey">
                 {activePhoto.caption && (
-                  <p className="text-base font-medium text-[#D8C49A]">{activePhoto.caption}</p>
+                  <p className="text-base font-medium text-light-grey">{activePhoto.caption}</p>
                 )}
-                <p className="mt-1 text-xs text-[#E9DFC9]/70">
+                <p className="mt-1 text-xs text-soft-grey">
                   {activePhoto.category}
                   {activePhoto.projectTitle ? ` • ${activePhoto.projectTitle}` : ''}
                   {activePhoto.createdAt ? ` • ${formatDate(activePhoto.createdAt)}` : ''}

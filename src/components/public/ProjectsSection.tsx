@@ -73,31 +73,31 @@ export function ProjectsSection({ projects, counters, loading }: ProjectsSection
   return (
     <section
       id="projects"
-      className="bg-editorial-grid-subtle bg-[#211A1C] py-24 text-[#E9DFC9]"
+      className="bg-editorial-grid-subtle bg-canvas py-24 text-light-grey"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#C6A15B]">
+            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-brick-red">
               Flagship Initiatives
             </span>
-            <h2 className="mt-3 font-display text-4xl font-semibold text-[#D8C49A] sm:text-5xl">
+            <h2 className="mt-3 font-display text-4xl font-semibold text-light-grey sm:text-5xl">
               Projects & Programs
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#E9DFC9]/75 sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-soft-grey sm:text-base">
               Explore curated academic forums, competitions, workshops, cultural nights, and
               community programs crafted for CONSORTIUM 30.
             </p>
           </div>
 
           <div className="relative w-full md:w-72">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#C6A15B]/75" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-blue" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search projects..."
-              className="w-full rounded-full border border-[#C6A15B]/30 bg-[#35101D]/70 py-2.5 pr-4 pl-10 text-sm text-[#E9DFC9] placeholder:text-[#D8C49A]/50 focus:border-[#C6A15B] focus:outline-none"
+              className="w-full rounded-full border border-muted-blue/35 bg-surface py-2.5 pr-4 pl-10 text-sm text-light-grey placeholder:text-soft-grey/60 focus:border-muted-blue focus:outline-none"
             />
           </div>
         </div>
@@ -112,8 +112,8 @@ export function ProjectsSection({ projects, counters, loading }: ProjectsSection
                 onClick={() => setSelectedCategory(cat)}
                 className={`rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition ${
                   selectedCategory === cat
-                    ? 'bg-[#C6A15B] text-[#211A1C] shadow-sm'
-                    : 'border border-[#C6A15B]/30 bg-[#35101D]/60 text-[#D8C49A] hover:border-[#C6A15B]'
+                    ? 'bg-brick-red text-light-grey shadow-sm'
+                    : 'border border-muted-blue/30 bg-surface text-soft-grey hover:border-muted-blue hover:text-light-grey'
                 }`}
               >
                 {cat}
@@ -130,9 +130,9 @@ export function ProjectsSection({ projects, counters, loading }: ProjectsSection
             ))}
           </div>
         ) : filtered.length === 0 ? (
-          <div className="mt-12 rounded-2xl border border-dashed border-[#C6A15B]/30 bg-[#35101D]/50 p-12 text-center">
-            <p className="font-display text-2xl text-[#D8C49A]">No published projects found</p>
-            <p className="mt-2 text-sm text-[#E9DFC9]/70">
+          <div className="mt-12 rounded-2xl border border-dashed border-muted-blue/35 bg-surface p-12 text-center">
+            <p className="font-display text-2xl text-light-grey">No published projects found</p>
+            <p className="mt-2 text-sm text-soft-grey">
               {projects.length === 0
                 ? 'Published projects created in the Admin Dashboard will appear here automatically.'
                 : 'Try adjusting your category filter or search query.'}
@@ -151,9 +151,9 @@ export function ProjectsSection({ projects, counters, loading }: ProjectsSection
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-40px' }}
                   transition={{ duration: 0.45, delay: Math.min(idx * 0.05, 0.25) }}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-[#C6A15B]/25 bg-gradient-to-b from-[#35101D] to-[#261219] shadow-lg transition duration-300 hover:-translate-y-1 hover:border-[#C6A15B]/70 hover:shadow-2xl"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-muted-blue/25 bg-card shadow-lg transition duration-300 hover:-translate-y-1 hover:border-brick-red/65 hover:shadow-2xl"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[#541B2B]">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-surface">
                     {project.coverImage ? (
                       <img
                         src={cloudinaryOptimize(project.coverImage, 800)}
@@ -163,13 +163,13 @@ export function ProjectsSection({ projects, counters, loading }: ProjectsSection
                       />
                     ) : (
                       <div className="bg-editorial-grid flex h-full w-full items-center justify-center p-6 text-center">
-                        <span className="font-display text-3xl text-[#C6A15B]/80">
+                        <span className="font-display text-3xl text-muted-blue">
                           {project.category || 'CONSORTIUM 30'}
                         </span>
                       </div>
                     )}
                     <div className="absolute top-3 left-3 flex flex-wrap gap-2">
-                      <span className="rounded-full border border-[#C6A15B]/45 bg-[#211A1C]/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#C6A15B] backdrop-blur-sm">
+                      <span className="rounded-full border border-muted-blue/45 bg-canvas/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-muted-blue backdrop-blur-sm">
                         {project.category}
                       </span>
                     </div>
@@ -177,10 +177,10 @@ export function ProjectsSection({ projects, counters, loading }: ProjectsSection
                       <span
                         className={`rounded-full px-3 py-1 text-[11px] font-semibold backdrop-blur-sm ${
                           availability.tone === 'open'
-                            ? 'border border-[#C6A15B]/50 bg-[#211A1C]/90 text-[#D8C49A]'
+                            ? 'border border-muted-blue/50 bg-canvas/90 text-light-grey'
                             : availability.tone === 'upcoming'
-                              ? 'border border-[#92764B]/50 bg-[#35101D]/90 text-[#D8C49A]'
-                              : 'border border-[#92764B]/30 bg-[#211A1C]/90 text-[#E9DFC9]/65'
+                              ? 'border border-muted-blue/40 bg-surface/90 text-soft-grey'
+                              : 'border border-brick-red/40 bg-canvas/90 text-soft-grey'
                         }`}
                       >
                         {availability.label}
@@ -189,29 +189,29 @@ export function ProjectsSection({ projects, counters, loading }: ProjectsSection
                   </div>
 
                   <div className="flex flex-1 flex-col p-6">
-                    <h3 className="font-display text-2xl leading-snug font-semibold text-[#D8C49A] transition group-hover:text-[#C6A15B]">
+                    <h3 className="font-display text-2xl leading-snug font-semibold text-light-grey transition group-hover:text-muted-blue">
                       {project.title}
                     </h3>
-                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#E9DFC9]/75">
+                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-soft-grey">
                       {project.shortDescription}
                     </p>
 
-                    <div className="mt-5 space-y-2 border-t border-[#C6A15B]/15 pt-4 text-xs text-[#D8C49A]/85">
+                    <div className="mt-5 space-y-2 border-t border-light-grey/10 pt-4 text-xs text-soft-grey">
                       <div className="flex items-center gap-2">
-                        <Calendar className="h-3.5 w-3.5 text-[#C6A15B]" />
+                        <Calendar className="h-3.5 w-3.5 text-brick-red" />
                         <span>Event: {formatDate(project.eventDate)}</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Clock className="h-3.5 w-3.5 text-[#C6A15B]" />
+                        <Clock className="h-3.5 w-3.5 text-muted-blue" />
                         <span>Deadline: {formatDate(project.registrationDeadline)}</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <MapPin className="h-3.5 w-3.5 text-[#C6A15B]" />
+                        <MapPin className="h-3.5 w-3.5 text-brick-red" />
                         <span className="truncate">{project.venue || 'TBA'}</span>
                       </div>
                       {project.maxParticipants > 0 && (
                         <div className="flex items-center gap-2">
-                          <Users className="h-3.5 w-3.5 text-[#C6A15B]" />
+                          <Users className="h-3.5 w-3.5 text-muted-blue" />
                           <span className="font-mono-num">
                             {count} / {project.maxParticipants} registered
                           </span>
@@ -222,14 +222,14 @@ export function ProjectsSection({ projects, counters, loading }: ProjectsSection
                     <div className="mt-6 flex items-center gap-3 pt-2">
                       <Link
                         to={`/projects/${project.slug}`}
-                        className="flex-1 rounded-full border border-[#C6A15B]/45 px-4 py-2.5 text-center text-xs font-semibold text-[#D8C49A] transition hover:border-[#C6A15B] hover:bg-[#541B2B]/60"
+                        className="flex-1 rounded-full bg-muted-blue px-4 py-2.5 text-center text-xs font-semibold text-[#EAEAEA] transition hover:bg-muted-blue-hover"
                       >
                         View Details
                       </Link>
                       {availability.open ? (
                         <Link
                           to={`/projects/${project.slug}/register`}
-                          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#C6A15B] px-4 py-2.5 text-xs font-semibold text-[#211A1C] transition hover:bg-[#D8C49A]"
+                          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-brick-red px-4 py-2.5 text-xs font-semibold text-light-grey transition hover:bg-brick-red-hover"
                         >
                           Register Now
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -237,7 +237,7 @@ export function ProjectsSection({ projects, counters, loading }: ProjectsSection
                       ) : (
                         <Link
                           to={`/projects/${project.slug}`}
-                          className="inline-flex flex-1 items-center justify-center rounded-full border border-[#92764B]/30 bg-[#211A1C]/70 px-4 py-2.5 text-xs font-semibold text-[#D8C49A]/60"
+                          className="inline-flex flex-1 items-center justify-center rounded-full border border-light-grey/20 bg-surface px-4 py-2.5 text-xs font-semibold text-soft-grey"
                         >
                           {availability.label}
                         </Link>

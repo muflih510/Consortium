@@ -1,13 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-burgundy: #541B2B;
-  --color-wine: #35101D;
-  --color-gold-antique: #C6A15B;
-  --color-champagne: #D8C49A;
-  --color-cream-rich: #E9DFC9;
-  --color-bronze: #92764B;
-  --color-charcoal: #211A1C;
+  --color-canvas: #141516;
+  --color-surface: #1C1D1F;
+  --color-card: #232528;
+  --color-light-grey: #D4D4D4;
+  --color-soft-grey: #A6A9AD;
+  --color-brick-red: #AB332E;
+  --color-brick-red-hover: #C03D38;
+  --color-muted-blue: #6399A9;
+  --color-muted-blue-hover: #538696;
   --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -16,8 +18,8 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #35101D;
-    color: #E9DFC9;
+    background-color: var(--color-canvas);
+    color: var(--color-light-grey);
     scroll-behavior: smooth;
   }
 
@@ -70,35 +72,35 @@
   animation-play-state: paused;
 }
 
-/* Architectural heritage grid textures */
+/* Architectural editorial grids derived from #6399A9 & #D4D4D4 */
 .bg-editorial-grid {
   background-image:
-    linear-gradient(to right, rgba(198, 161, 91, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(198, 161, 91, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(99, 153, 169, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 153, 169, 0.09) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
 .bg-editorial-grid-subtle {
   background-image:
-    linear-gradient(to right, rgba(216, 196, 154, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(216, 196, 154, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(212, 212, 212, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 212, 212, 0.05) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
-/* Custom heritage scrollbar */
+/* Custom neutral charcoal & brick-red scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #211A1C;
+  background: #141516;
 }
 ::-webkit-scrollbar-thumb {
-  background: #92764B;
+  background: #3B3E42;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #C6A15B;
+  background: #AB332E;
 }
 
 @media print {
@@ -106,7 +108,7 @@
     display: none !important;
   }
   body {
-    background: #35101D !important;
-    color: #E9DFC9 !important;
+    background: #141516 !important;
+    color: #D4D4D4 !important;
   }
 }

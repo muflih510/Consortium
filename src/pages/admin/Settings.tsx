@@ -75,8 +75,8 @@ export function AdminSettings() {
   };
 
   const inputClass =
-    'mt-1.5 w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2.5 text-sm text-[#E9DFC9] placeholder:text-[#D8C49A]/40 focus:border-[#C6A15B] focus:outline-none';
-  const labelClass = 'text-xs font-semibold uppercase tracking-wider text-[#C6A15B]';
+    'mt-1.5 w-full rounded-xl border border-muted-blue/35 bg-surface px-4 py-2.5 text-sm text-light-grey placeholder:text-soft-grey/45 focus:border-muted-blue focus:outline-none';
+  const labelClass = 'text-xs font-semibold uppercase tracking-wider text-muted-blue';
 
   return (
     <AdminLayout
@@ -85,8 +85,8 @@ export function AdminSettings() {
     >
       <form onSubmit={handleSubmit} className="space-y-8">
         {/* Branding & Hero */}
-        <section className="rounded-2xl border border-[#C6A15B]/25 bg-[#35101D]/75 p-6 shadow-sm">
-          <h2 className="font-display text-2xl font-semibold text-[#D8C49A]">
+        <section className="rounded-2xl border border-muted-blue/25 bg-card p-6 shadow-sm">
+          <h2 className="font-display text-2xl font-semibold text-light-grey">
             1. Campaign Identity & Hero Section
           </h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -197,7 +197,7 @@ export function AdminSettings() {
             <div className="space-y-2">
               <label className={`block ${labelClass}`}>Custom Logo (Optional)</label>
               <div className="flex items-center gap-2">
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#C6A15B] px-4 py-2 text-xs font-semibold text-[#211A1C] hover:bg-[#D8C49A]">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-muted-blue px-4 py-2 text-xs font-semibold text-[#EAEAEA] hover:bg-muted-blue-hover">
                   <Upload className="h-3.5 w-3.5" />
                   {uploadingField === 'logoUrl' ? 'Uploading...' : 'Upload Logo'}
                   <input
@@ -211,9 +211,9 @@ export function AdminSettings() {
                   <button
                     type="button"
                     onClick={() => updateField('logoUrl', '')}
-                    className="text-xs text-rose-300 underline"
+                    className="text-xs text-brick-red underline"
                   >
-                    Use Default SVG
+                    Use Default Logo
                   </button>
                 )}
               </div>
@@ -222,14 +222,14 @@ export function AdminSettings() {
                 value={form.logoUrl}
                 onChange={(e) => updateField('logoUrl', e.target.value)}
                 placeholder="Logo image URL"
-                className="w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-3 py-2 text-xs text-[#E9DFC9]"
+                className="w-full rounded-xl border border-muted-blue/35 bg-surface px-3 py-2 text-xs text-light-grey"
               />
             </div>
 
             <div className="space-y-2">
               <label className={`block ${labelClass}`}>Hero Background Visual (Optional)</label>
               <div className="flex items-center gap-2">
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#C6A15B] px-4 py-2 text-xs font-semibold text-[#211A1C] hover:bg-[#D8C49A]">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-muted-blue px-4 py-2 text-xs font-semibold text-[#EAEAEA] hover:bg-muted-blue-hover">
                   <Upload className="h-3.5 w-3.5" />
                   {uploadingField === 'heroImageUrl' ? 'Uploading...' : 'Upload Hero Visual'}
                   <input
@@ -243,7 +243,7 @@ export function AdminSettings() {
                   <button
                     type="button"
                     onClick={() => updateField('heroImageUrl', '')}
-                    className="text-xs text-rose-300 underline"
+                    className="text-xs text-brick-red underline"
                   >
                     Use Campus Default
                   </button>
@@ -254,15 +254,15 @@ export function AdminSettings() {
                 value={form.heroImageUrl}
                 onChange={(e) => updateField('heroImageUrl', e.target.value)}
                 placeholder="Hero background image URL (defaults to campus photo)"
-                className="w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-3 py-2 text-xs text-[#E9DFC9]"
+                className="w-full rounded-xl border border-muted-blue/35 bg-surface px-3 py-2 text-xs text-light-grey"
               />
             </div>
           </div>
         </section>
 
         {/* About Campaign */}
-        <section className="rounded-2xl border border-[#C6A15B]/25 bg-[#35101D]/75 p-6 shadow-sm">
-          <h2 className="font-display text-2xl font-semibold text-[#D8C49A]">
+        <section className="rounded-2xl border border-muted-blue/25 bg-card p-6 shadow-sm">
+          <h2 className="font-display text-2xl font-semibold text-light-grey">
             2. About The Campaign
           </h2>
           <div className="mt-5 space-y-4">
@@ -317,7 +317,7 @@ export function AdminSettings() {
                         copy[idx] = e.target.value;
                         updateField('aboutObjectives', copy);
                       }}
-                      className="flex-1 rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-3.5 py-2 text-sm text-[#E9DFC9]"
+                      className="flex-1 rounded-xl border border-muted-blue/35 bg-surface px-3.5 py-2 text-sm text-light-grey"
                     />
                     <button
                       type="button"
@@ -327,7 +327,7 @@ export function AdminSettings() {
                           form.aboutObjectives.filter((_, i) => i !== idx)
                         )
                       }
-                      className="rounded-lg border border-rose-400/35 p-2 text-rose-300"
+                      className="rounded-lg border border-brick-red/40 p-2 text-brick-red hover:bg-brick-red hover:text-light-grey"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -339,7 +339,7 @@ export function AdminSettings() {
                     value={newObjective}
                     onChange={(e) => setNewObjective(e.target.value)}
                     placeholder="Add another objective..."
-                    className="flex-1 rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-3.5 py-2 text-sm text-[#E9DFC9]"
+                    className="flex-1 rounded-xl border border-muted-blue/35 bg-surface px-3.5 py-2 text-sm text-light-grey"
                   />
                   <button
                     type="button"
@@ -351,7 +351,7 @@ export function AdminSettings() {
                       ]);
                       setNewObjective('');
                     }}
-                    className="inline-flex items-center gap-1 rounded-xl bg-[#C6A15B] px-4 py-2 text-xs font-semibold text-[#211A1C]"
+                    className="inline-flex items-center gap-1 rounded-xl bg-muted-blue px-4 py-2 text-xs font-semibold text-[#EAEAEA] hover:bg-muted-blue-hover"
                   >
                     <Plus className="h-3.5 w-3.5" /> Add
                   </button>
@@ -363,7 +363,7 @@ export function AdminSettings() {
             <div>
               <div className="flex items-center justify-between">
                 <label className={labelClass}>Supporting Photographs (Up to 4)</label>
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#C6A15B] px-4 py-2 text-xs font-semibold text-[#211A1C] hover:bg-[#D8C49A]">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-muted-blue px-4 py-2 text-xs font-semibold text-[#EAEAEA] hover:bg-muted-blue-hover">
                   <Upload className="h-3.5 w-3.5" />
                   {uploadingField === 'aboutImages' ? 'Uploading...' : 'Add Photos'}
                   <input
@@ -380,7 +380,7 @@ export function AdminSettings() {
                   {form.aboutImages.map((url, idx) => (
                     <div
                       key={`${url}-${idx}`}
-                      className="relative overflow-hidden rounded-xl border border-[#C6A15B]/30"
+                      className="relative overflow-hidden rounded-xl border border-muted-blue/30"
                     >
                       <img src={url} alt="" className="aspect-[4/3] w-full object-cover" />
                       <button
@@ -391,7 +391,7 @@ export function AdminSettings() {
                             form.aboutImages.filter((_, i) => i !== idx)
                           )
                         }
-                        className="absolute top-1.5 right-1.5 rounded-full bg-black/75 p-1 text-[#E9DFC9]"
+                        className="absolute top-1.5 right-1.5 rounded-full bg-black/75 p-1 text-light-grey"
                       >
                         <Trash2 className="h-3 w-3" />
                       </button>
@@ -404,8 +404,8 @@ export function AdminSettings() {
         </section>
 
         {/* Contact & Social */}
-        <section className="rounded-2xl border border-[#C6A15B]/25 bg-[#35101D]/75 p-6 shadow-sm">
-          <h2 className="font-display text-2xl font-semibold text-[#D8C49A]">
+        <section className="rounded-2xl border border-muted-blue/25 bg-card p-6 shadow-sm">
+          <h2 className="font-display text-2xl font-semibold text-light-grey">
             3. Contact & Social Links
           </h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -470,7 +470,7 @@ export function AdminSettings() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 rounded-full bg-[#C6A15B] px-8 py-3.5 text-sm font-semibold text-[#211A1C] shadow-md hover:bg-[#D8C49A]"
+            className="inline-flex items-center gap-2 rounded-full bg-brick-red px-8 py-3.5 text-sm font-semibold text-light-grey shadow-md hover:bg-brick-red-hover"
           >
             <Save className="h-4 w-4" />
             {saving ? 'Saving Settings...' : 'Save Website Settings'}

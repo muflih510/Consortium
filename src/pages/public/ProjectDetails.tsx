@@ -52,7 +52,7 @@ export function ProjectDetails() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#35101D]">
+      <div className="min-h-screen bg-canvas">
         <PublicNavbar forceSolid />
         <div className="pt-24">
           <PageLoader label="Loading Project Details..." />
@@ -64,21 +64,21 @@ export function ProjectDetails() {
 
   if (!project) {
     return (
-      <div className="min-h-screen bg-[#35101D] text-[#E9DFC9]">
+      <div className="min-h-screen bg-canvas text-light-grey">
         <PublicNavbar forceSolid />
         <main className="mx-auto max-w-3xl px-4 pt-36 pb-24 text-center">
-          <span className="font-mono-num text-xs uppercase tracking-[0.25em] text-[#C6A15B]">
+          <span className="font-mono-num text-xs uppercase tracking-[0.25em] text-brick-red">
             Project Unavailable
           </span>
-          <h1 className="mt-3 font-display text-5xl font-semibold text-[#D8C49A]">
+          <h1 className="mt-3 font-display text-5xl font-semibold text-light-grey">
             Project Not Found
           </h1>
-          <p className="mt-4 text-sm text-[#E9DFC9]/75">
+          <p className="mt-4 text-sm text-soft-grey">
             This project may still be in draft mode or the link may have changed.
           </p>
           <Link
             to="/#projects"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#C6A15B] px-6 py-3 text-sm font-semibold text-[#211A1C]"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-brick-red px-6 py-3 text-sm font-semibold text-light-grey transition hover:bg-brick-red-hover"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to All Projects
@@ -92,16 +92,16 @@ export function ProjectDetails() {
   const availability = getRegistrationAvailability(project, count);
 
   return (
-    <div className="min-h-screen bg-[#211A1C] text-[#E9DFC9]">
+    <div className="min-h-screen bg-canvas text-light-grey">
       <PublicNavbar forceSolid />
 
       <main className="pt-20 pb-24">
         {/* Hero Banner */}
-        <section className="border-b border-[#C6A15B]/20 bg-gradient-to-b from-[#541B2B] to-[#35101D] py-14 text-[#E9DFC9]">
+        <section className="border-b border-muted-blue/25 bg-surface py-14 text-light-grey">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Link
               to="/#projects"
-              className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[#D8C49A]/80 transition hover:text-[#C6A15B]"
+              className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-soft-grey transition hover:text-muted-blue"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               All Projects
@@ -110,24 +110,24 @@ export function ProjectDetails() {
             <div className="mt-6 grid items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-7">
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="rounded-full border border-[#C6A15B]/45 bg-[#211A1C]/80 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">
+                  <span className="rounded-full border border-muted-blue/45 bg-card px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-muted-blue">
                     {project.category}
                   </span>
                   <span
                     className={`rounded-full px-3.5 py-1 text-xs font-semibold ${
                       availability.tone === 'open'
-                        ? 'border border-[#C6A15B]/50 bg-[#211A1C]/80 text-[#D8C49A]'
-                        : 'border border-[#92764B]/40 bg-[#211A1C]/60 text-[#E9DFC9]/70'
+                        ? 'border border-muted-blue/50 bg-card text-light-grey'
+                        : 'border border-brick-red/45 bg-card text-soft-grey'
                     }`}
                   >
                     {availability.label}
                   </span>
                 </div>
 
-                <h1 className="mt-5 font-display text-4xl leading-tight font-semibold text-[#D8C49A] sm:text-6xl">
+                <h1 className="mt-5 font-display text-4xl leading-tight font-semibold text-light-grey sm:text-6xl">
                   {project.title}
                 </h1>
-                <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#E9DFC9]/80">
+                <p className="mt-4 max-w-2xl text-base leading-relaxed text-soft-grey">
                   {project.shortDescription}
                 </p>
 
@@ -135,13 +135,13 @@ export function ProjectDetails() {
                   {availability.open ? (
                     <Link
                       to={`/projects/${project.slug}/register`}
-                      className="inline-flex items-center gap-2 rounded-full bg-[#C6A15B] px-7 py-3.5 text-sm font-semibold text-[#211A1C] shadow-lg transition hover:bg-[#D8C49A]"
+                      className="inline-flex items-center gap-2 rounded-full bg-brick-red px-7 py-3.5 text-sm font-semibold text-light-grey shadow-lg transition hover:bg-brick-red-hover"
                     >
                       Register for this Project
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                   ) : (
-                    <span className="inline-flex items-center gap-2 rounded-full border border-[#C6A15B]/30 bg-[#211A1C]/60 px-6 py-3 text-sm font-medium text-[#D8C49A]/70">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-muted-blue/30 bg-card px-6 py-3 text-sm font-medium text-soft-grey">
                       {availability.label}
                     </span>
                   )}
@@ -149,7 +149,7 @@ export function ProjectDetails() {
               </div>
 
               <div className="lg:col-span-5">
-                <div className="overflow-hidden rounded-2xl border border-[#C6A15B]/35 bg-[#211A1C] shadow-2xl">
+                <div className="overflow-hidden rounded-2xl border border-muted-blue/35 bg-card shadow-2xl">
                   {project.coverImage ? (
                     <img
                       src={cloudinaryOptimize(project.coverImage, 1000)}
@@ -158,7 +158,7 @@ export function ProjectDetails() {
                     />
                   ) : (
                     <div className="bg-editorial-grid flex aspect-[16/10] items-center justify-center p-8 text-center">
-                      <span className="font-display text-4xl text-[#C6A15B]/80">
+                      <span className="font-display text-4xl text-muted-blue">
                         {project.title}
                       </span>
                     </div>
@@ -173,24 +173,24 @@ export function ProjectDetails() {
         <section className="mx-auto mt-14 max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="space-y-10 lg:col-span-8">
-              <div className="rounded-2xl border border-[#C6A15B]/25 bg-[#35101D]/65 p-8 shadow-lg">
-                <h2 className="font-display text-3xl font-semibold text-[#D8C49A]">
+              <div className="rounded-2xl border border-muted-blue/25 bg-card p-8 shadow-lg">
+                <h2 className="font-display text-3xl font-semibold text-light-grey">
                   Overview & Program Details
                 </h2>
-                <div className="mt-5 whitespace-pre-line text-base leading-relaxed text-[#E9DFC9]/85">
+                <div className="mt-5 whitespace-pre-line text-base leading-relaxed text-soft-grey">
                   {project.fullDescription || project.shortDescription}
                 </div>
               </div>
 
               {project.instructions && (
-                <div className="rounded-2xl border border-[#C6A15B]/35 bg-[#35101D]/65 p-8 shadow-lg">
-                  <div className="flex items-center gap-2.5 text-[#C6A15B]">
+                <div className="rounded-2xl border border-brick-red/35 bg-card p-8 shadow-lg">
+                  <div className="flex items-center gap-2.5 text-brick-red">
                     <FileCheck2 className="h-5 w-5" />
-                    <h2 className="font-display text-3xl font-semibold text-[#D8C49A]">
+                    <h2 className="font-display text-3xl font-semibold text-light-grey">
                       Guidelines & Instructions
                     </h2>
                   </div>
-                  <div className="mt-4 whitespace-pre-line text-sm leading-relaxed text-[#E9DFC9]/80">
+                  <div className="mt-4 whitespace-pre-line text-sm leading-relaxed text-soft-grey">
                     {project.instructions}
                   </div>
                 </div>
@@ -198,51 +198,51 @@ export function ProjectDetails() {
             </div>
 
             <aside className="space-y-6 lg:col-span-4">
-              <div className="rounded-2xl border border-[#C6A15B]/30 bg-gradient-to-b from-[#35101D] to-[#261219] p-6 shadow-lg">
-                <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A15B]">
+              <div className="rounded-2xl border border-muted-blue/30 bg-card p-6 shadow-lg">
+                <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-blue">
                   Event Logistics
                 </h3>
                 <dl className="mt-5 space-y-4 text-sm">
                   <div className="flex items-start gap-3">
-                    <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-[#C6A15B]" />
+                    <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-brick-red" />
                     <div>
-                      <dt className="text-xs text-[#D8C49A]/65">Event Date</dt>
-                      <dd className="font-semibold text-[#E9DFC9]">
+                      <dt className="text-xs text-soft-grey">Event Date</dt>
+                      <dd className="font-semibold text-light-grey">
                         {formatDate(project.eventDate)}
                       </dd>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#C6A15B]" />
+                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue" />
                     <div>
-                      <dt className="text-xs text-[#D8C49A]/65">Time</dt>
-                      <dd className="font-semibold text-[#E9DFC9]">
+                      <dt className="text-xs text-soft-grey">Time</dt>
+                      <dd className="font-semibold text-light-grey">
                         {formatTime12h(project.startTime) || 'TBA'}
                         {project.endTime ? ` – ${formatTime12h(project.endTime)}` : ''}
                       </dd>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C6A15B]" />
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brick-red" />
                     <div>
-                      <dt className="text-xs text-[#D8C49A]/65">Venue</dt>
-                      <dd className="font-semibold text-[#E9DFC9]">{project.venue || 'TBA'}</dd>
+                      <dt className="text-xs text-soft-grey">Venue</dt>
+                      <dd className="font-semibold text-light-grey">{project.venue || 'TBA'}</dd>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#C6A15B]" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue" />
                     <div>
-                      <dt className="text-xs text-[#D8C49A]/65">Registration Deadline</dt>
-                      <dd className="font-semibold text-[#E9DFC9]">
+                      <dt className="text-xs text-soft-grey">Registration Deadline</dt>
+                      <dd className="font-semibold text-light-grey">
                         {formatDate(project.registrationDeadline)}
                       </dd>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Users className="mt-0.5 h-4 w-4 shrink-0 text-[#C6A15B]" />
+                    <Users className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue" />
                     <div>
-                      <dt className="text-xs text-[#D8C49A]/65">Capacity & Participation</dt>
-                      <dd className="font-mono-num font-semibold text-[#E9DFC9]">
+                      <dt className="text-xs text-soft-grey">Capacity & Participation</dt>
+                      <dd className="font-mono-num font-semibold text-light-grey">
                         {project.maxParticipants > 0
                           ? `${count} / ${project.maxParticipants} registered`
                           : `${count} registered (Open capacity)`}
@@ -254,7 +254,7 @@ export function ProjectDetails() {
                 {availability.open && (
                   <Link
                     to={`/projects/${project.slug}/register`}
-                    className="mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-[#C6A15B] px-5 py-3 text-sm font-semibold text-[#211A1C] transition hover:bg-[#D8C49A]"
+                    className="mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-brick-red px-5 py-3 text-sm font-semibold text-light-grey transition hover:bg-brick-red-hover"
                   >
                     Proceed to Registration
                     <ArrowRight className="h-4 w-4" />

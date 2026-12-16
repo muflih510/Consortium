@@ -98,33 +98,30 @@ export function ScheduleSection({ schedule, projects, loading }: ScheduleSection
   }).format(calendarMonth);
 
   return (
-    <section
-      id="schedule"
-      className="bg-gradient-to-b from-[#35101D] to-[#541B2B]/90 py-24 text-[#E9DFC9]"
-    >
+    <section id="schedule" className="bg-surface py-24 text-light-grey">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#C6A15B]">
+            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-blue">
               Campaign Itinerary
             </span>
-            <h2 className="mt-3 font-display text-4xl font-semibold text-[#D8C49A] sm:text-5xl">
+            <h2 className="mt-3 font-display text-4xl font-semibold text-light-grey sm:text-5xl">
               Event Schedule
             </h2>
-            <p className="mt-3 max-w-2xl text-sm text-[#E9DFC9]/75 sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm text-soft-grey sm:text-base">
               Follow every symposium, workshop, competition, and cultural evening across the
               month-long anniversary calendar.
             </p>
           </div>
 
-          <div className="inline-flex rounded-full border border-[#C6A15B]/35 bg-[#211A1C]/80 p-1">
+          <div className="inline-flex rounded-full border border-muted-blue/35 bg-card p-1">
             <button
               type="button"
               onClick={() => setViewMode('timeline')}
               className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition ${
                 viewMode === 'timeline'
-                  ? 'bg-[#C6A15B] text-[#211A1C]'
-                  : 'text-[#D8C49A]/85 hover:text-[#E9DFC9]'
+                  ? 'bg-brick-red text-light-grey'
+                  : 'text-soft-grey hover:text-light-grey'
               }`}
             >
               <List className="h-3.5 w-3.5" />
@@ -135,8 +132,8 @@ export function ScheduleSection({ schedule, projects, loading }: ScheduleSection
               onClick={() => setViewMode('calendar')}
               className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition ${
                 viewMode === 'calendar'
-                  ? 'bg-[#C6A15B] text-[#211A1C]'
-                  : 'text-[#D8C49A]/85 hover:text-[#E9DFC9]'
+                  ? 'bg-brick-red text-light-grey'
+                  : 'text-soft-grey hover:text-light-grey'
               }`}
             >
               <CalendarIcon className="h-3.5 w-3.5" />
@@ -146,7 +143,7 @@ export function ScheduleSection({ schedule, projects, loading }: ScheduleSection
         </div>
 
         {/* Filters */}
-        <div className="mt-8 flex flex-col gap-4 border-y border-[#C6A15B]/20 py-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-4 border-y border-light-grey/10 py-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-2">
             {categories.map((cat) => (
               <button
@@ -155,8 +152,8 @@ export function ScheduleSection({ schedule, projects, loading }: ScheduleSection
                 onClick={() => setSelectedCategory(cat)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
                   selectedCategory === cat
-                    ? 'bg-[#C6A15B] font-semibold text-[#211A1C]'
-                    : 'border border-[#C6A15B]/30 bg-[#211A1C]/60 text-[#D8C49A] hover:border-[#C6A15B]'
+                    ? 'bg-muted-blue font-semibold text-[#EAEAEA]'
+                    : 'border border-muted-blue/30 bg-card text-soft-grey hover:border-muted-blue hover:text-light-grey'
                 }`}
               >
                 {cat}
@@ -166,14 +163,14 @@ export function ScheduleSection({ schedule, projects, loading }: ScheduleSection
 
           {uniqueDates.length > 1 && (
             <div className="flex items-center gap-2">
-              <label htmlFor="schedule-date-filter" className="text-xs text-[#D8C49A]/80">
+              <label htmlFor="schedule-date-filter" className="text-xs text-soft-grey">
                 Filter Date:
               </label>
               <select
                 id="schedule-date-filter"
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
-                className="rounded-full border border-[#C6A15B]/35 bg-[#211A1C] px-3.5 py-1.5 text-xs text-[#E9DFC9] focus:border-[#C6A15B] focus:outline-none"
+                className="rounded-full border border-muted-blue/35 bg-card px-3.5 py-1.5 text-xs text-light-grey focus:border-muted-blue focus:outline-none"
               >
                 {uniqueDates.map((d) => (
                   <option key={d} value={d}>
@@ -188,13 +185,13 @@ export function ScheduleSection({ schedule, projects, loading }: ScheduleSection
         {loading ? (
           <div className="mt-10 grid gap-4">
             {[1, 2, 3].map((n) => (
-              <div key={n} className="h-28 animate-pulse rounded-2xl bg-[#211A1C]/70" />
+              <div key={n} className="h-28 animate-pulse rounded-2xl bg-card" />
             ))}
           </div>
         ) : filtered.length === 0 && viewMode === 'timeline' ? (
-          <div className="mt-10 rounded-2xl border border-dashed border-[#C6A15B]/30 bg-[#211A1C]/60 p-12 text-center">
-            <p className="font-display text-2xl text-[#D8C49A]">Schedule Coming Soon</p>
-            <p className="mt-2 text-sm text-[#E9DFC9]/70">
+          <div className="mt-10 rounded-2xl border border-dashed border-muted-blue/35 bg-card p-12 text-center">
+            <p className="font-display text-2xl text-light-grey">Schedule Coming Soon</p>
+            <p className="mt-2 text-sm text-soft-grey">
               No published schedule entries match the selected filter.
             </p>
           </div>
@@ -203,14 +200,14 @@ export function ScheduleSection({ schedule, projects, loading }: ScheduleSection
             {groupedByDate.map(([dateKey, items]) => (
               <div key={dateKey} className="grid gap-6 md:grid-cols-12">
                 <div className="md:col-span-3">
-                  <div className="sticky top-24 rounded-xl border border-[#C6A15B]/30 bg-[#211A1C]/90 p-4">
-                    <p className="font-mono-num text-xs uppercase tracking-[0.2em] text-[#C6A15B]">
+                  <div className="sticky top-24 rounded-xl border border-muted-blue/30 bg-card p-4">
+                    <p className="font-mono-num text-xs uppercase tracking-[0.2em] text-muted-blue">
                       {dateKey}
                     </p>
-                    <p className="mt-1 font-display text-2xl font-semibold text-[#D8C49A]">
+                    <p className="mt-1 font-display text-2xl font-semibold text-light-grey">
                       {formatDate(dateKey)}
                     </p>
-                    <p className="mt-1 text-xs text-[#E9DFC9]/70">
+                    <p className="mt-1 text-xs text-soft-grey">
                       {items.length} event{items.length === 1 ? '' : 's'}
                     </p>
                   </div>
@@ -222,42 +219,42 @@ export function ScheduleSection({ schedule, projects, loading }: ScheduleSection
                     return (
                       <div
                         key={event.id}
-                        className="rounded-2xl border border-[#C6A15B]/25 bg-[#211A1C]/85 p-6 transition hover:border-[#C6A15B]/60"
+                        className="rounded-2xl border border-muted-blue/25 bg-card p-6 transition hover:border-brick-red/60"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-3">
-                          <span className="rounded-full border border-[#C6A15B]/40 bg-[#35101D] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#C6A15B]">
+                          <span className="rounded-full border border-brick-red/50 bg-brick-red/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-light-grey">
                             {event.category}
                           </span>
-                          <span className="font-mono-num inline-flex items-center gap-1.5 text-xs text-[#D8C49A]">
-                            <Clock className="h-3.5 w-3.5 text-[#C6A15B]" />
+                          <span className="font-mono-num inline-flex items-center gap-1.5 text-xs text-soft-grey">
+                            <Clock className="h-3.5 w-3.5 text-muted-blue" />
                             {formatTime12h(event.startTime)}
                             {event.endTime ? ` – ${formatTime12h(event.endTime)}` : ''}
                           </span>
                         </div>
 
-                        <h3 className="mt-3 font-display text-2xl font-semibold text-[#D8C49A]">
+                        <h3 className="mt-3 font-display text-2xl font-semibold text-light-grey">
                           {event.title}
                         </h3>
                         {event.projectTitle && (
-                          <p className="mt-1 text-xs font-medium uppercase tracking-wider text-[#C6A15B]">
+                          <p className="mt-1 text-xs font-medium uppercase tracking-wider text-muted-blue">
                             Project: {event.projectTitle}
                           </p>
                         )}
                         {event.description && (
-                          <p className="mt-2.5 text-sm leading-relaxed text-[#E9DFC9]/80">
+                          <p className="mt-2.5 text-sm leading-relaxed text-soft-grey">
                             {event.description}
                           </p>
                         )}
 
-                        <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-[#C6A15B]/15 pt-4 text-xs">
-                          <span className="inline-flex items-center gap-1.5 text-[#E9DFC9]/85">
-                            <MapPin className="h-3.5 w-3.5 text-[#C6A15B]" />
+                        <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-light-grey/10 pt-4 text-xs">
+                          <span className="inline-flex items-center gap-1.5 text-soft-grey">
+                            <MapPin className="h-3.5 w-3.5 text-brick-red" />
                             {event.venue}
                           </span>
                           {slug && (
                             <Link
                               to={`/projects/${slug}`}
-                              className="font-semibold text-[#C6A15B] underline-offset-4 hover:underline"
+                              className="font-semibold text-muted-blue underline-offset-4 hover:underline"
                             >
                               View Linked Project →
                             </Link>
@@ -271,9 +268,9 @@ export function ScheduleSection({ schedule, projects, loading }: ScheduleSection
             ))}
           </div>
         ) : (
-          <div className="mt-10 rounded-2xl border border-[#C6A15B]/25 bg-[#211A1C]/90 p-4 sm:p-6">
+          <div className="mt-10 rounded-2xl border border-muted-blue/25 bg-card p-4 sm:p-6">
             <div className="mb-6 flex items-center justify-between">
-              <h3 className="font-display text-2xl font-semibold text-[#D8C49A]">
+              <h3 className="font-display text-2xl font-semibold text-light-grey">
                 {monthLabel}
               </h3>
               <div className="flex items-center gap-2">
@@ -284,7 +281,7 @@ export function ScheduleSection({ schedule, projects, loading }: ScheduleSection
                       (prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1)
                     )
                   }
-                  className="rounded-full border border-[#C6A15B]/35 p-2 text-[#D8C49A] transition hover:border-[#C6A15B] hover:text-[#C6A15B]"
+                  className="rounded-full border border-muted-blue/35 p-2 text-light-grey transition hover:border-brick-red hover:text-brick-red"
                   aria-label="Previous month"
                 >
                   <ChevronLeft className="h-4 w-4" />
@@ -296,7 +293,7 @@ export function ScheduleSection({ schedule, projects, loading }: ScheduleSection
                       (prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1)
                     )
                   }
-                  className="rounded-full border border-[#C6A15B]/35 p-2 text-[#D8C49A] transition hover:border-[#C6A15B] hover:text-[#C6A15B]"
+                  className="rounded-full border border-muted-blue/35 p-2 text-light-grey transition hover:border-brick-red hover:text-brick-red"
                   aria-label="Next month"
                 >
                   <ChevronRight className="h-4 w-4" />
@@ -304,7 +301,7 @@ export function ScheduleSection({ schedule, projects, loading }: ScheduleSection
               </div>
             </div>
 
-            <div className="grid grid-cols-7 gap-2 text-center text-[11px] font-semibold uppercase tracking-widest text-[#C6A15B]">
+            <div className="grid grid-cols-7 gap-2 text-center text-[11px] font-semibold uppercase tracking-widest text-muted-blue">
               {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
                 <div key={d} className="py-2">
                   {d}
@@ -319,25 +316,25 @@ export function ScheduleSection({ schedule, projects, loading }: ScheduleSection
                   className={`min-h-[104px] rounded-xl border p-2.5 ${
                     cell.dayNum
                       ? cell.events.length > 0
-                        ? 'border-[#C6A15B]/50 bg-[#35101D]'
-                        : 'border-[#C6A15B]/15 bg-[#35101D]/45'
+                        ? 'border-brick-red/55 bg-surface'
+                        : 'border-light-grey/10 bg-canvas/55'
                       : 'hidden border-transparent sm:block'
                   }`}
                 >
                   {cell.dayNum && (
                     <>
-                      <div className="font-mono-num text-xs font-semibold text-[#D8C49A]">
+                      <div className="font-mono-num text-xs font-semibold text-soft-grey">
                         {cell.dayNum}
                       </div>
                       <div className="mt-1.5 space-y-1">
                         {cell.events.map((ev) => (
                           <div
                             key={ev.id}
-                            className="rounded-md border border-[#C6A15B]/25 bg-[#211A1C] px-2 py-1 text-left text-[11px] leading-tight text-[#E9DFC9]"
+                            className="rounded-md border border-muted-blue/30 bg-card px-2 py-1 text-left text-[11px] leading-tight text-light-grey"
                             title={`${ev.title} (${formatTime12h(ev.startTime)} • ${ev.venue})`}
                           >
-                            <p className="truncate font-semibold text-[#C6A15B]">{ev.title}</p>
-                            <p className="font-mono-num truncate text-[10px] text-[#D8C49A]/75">
+                            <p className="truncate font-semibold text-muted-blue">{ev.title}</p>
+                            <p className="font-mono-num truncate text-[10px] text-soft-grey">
                               {formatTime12h(ev.startTime)}
                             </p>
                           </div>

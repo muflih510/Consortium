@@ -35,11 +35,11 @@ function getCountdown(targetIso: string): CountdownParts {
 }
 
 const FALLBACK_TILES = [
-  { label: 'Academic Conclave', tag: '01 · Legacy', bg: 'from-[#541B2B] to-[#35101D]' },
-  { label: 'Literary & Debate', tag: '02 · Dialogue', bg: 'from-[#35101D] to-[#211A1C]' },
-  { label: 'CONSORTIUM 30', tag: 'Pearl Jubilee', bg: 'from-[#541B2B] via-[#35101D] to-[#211A1C]' },
-  { label: 'Workshops & Expo', tag: '04 · Future', bg: 'from-[#211A1C] to-[#541B2B]' },
-  { label: 'Grand Conference', tag: '05 · Vision', bg: 'from-[#541B2B] to-[#35101D]' },
+  { label: 'Academic Conclave', tag: '01 · Legacy', bg: 'from-[#232528] to-[#141516]' },
+  { label: 'Literary & Debate', tag: '02 · Dialogue', bg: 'from-[#1C1D1F] to-[#141516]' },
+  { label: 'CONSORTIUM 30', tag: 'Pearl Jubilee', bg: 'from-[#281A1A] via-[#1C1D1F] to-[#141516]' },
+  { label: 'Workshops & Expo', tag: '04 · Future', bg: 'from-[#1A2428] to-[#141516]' },
+  { label: 'Grand Conference', tag: '05 · Vision', bg: 'from-[#232528] to-[#141516]' },
 ];
 
 export function HeroSection({ showcaseImages = [] }: HeroSectionProps) {
@@ -95,9 +95,9 @@ export function HeroSection({ showcaseImages = [] }: HeroSectionProps) {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-[#35101D] pt-28 pb-16 text-[#E9DFC9] sm:pt-32 sm:pb-20"
+      className="relative overflow-hidden bg-canvas pt-28 pb-16 text-light-grey sm:pt-32 sm:pb-20"
     >
-      {/* Preserved Campus Background Image with Subtle Ken Burns Motion + Burgundy Overlay */}
+      {/* Preserved Campus Background Image + 40% Dark Overlay + Charcoal/Brick-Red Gradient */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <motion.img
           src={heroBgUrl}
@@ -107,24 +107,24 @@ export function HeroSection({ showcaseImages = [] }: HeroSectionProps) {
           transition={{ duration: 24, repeat: Infinity, ease: 'easeInOut' }}
           className="h-full w-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-[#35101D]/40" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#35101D]/75 via-[#541B2B]/20 to-[#35101D]/90" />
+        <div className="absolute inset-0 bg-canvas/40" />
+        <div className="absolute inset-0 bg-gradient-to-b from-canvas/80 via-brick-red/20 to-canvas/95" />
       </div>
 
       <div className="bg-editorial-grid pointer-events-none absolute inset-0 opacity-35" />
 
-      {/* Subtle floating antique gold ambient accents */}
+      {/* Subtle floating geometric accents */}
       <motion.div
         aria-hidden="true"
         animate={{ y: [0, -14, 0], opacity: [0.25, 0.45, 0.25] }}
         transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute top-24 left-[6%] hidden h-36 w-36 rounded-full border border-[#C6A15B]/30 lg:block"
+        className="pointer-events-none absolute top-24 left-[6%] hidden h-36 w-36 rounded-full border border-muted-blue/35 lg:block"
       />
       <motion.div
         aria-hidden="true"
         animate={{ y: [0, 14, 0], rotate: [45, 52, 45] }}
         transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute top-32 right-[7%] hidden h-28 w-28 rotate-45 border border-[#C6A15B]/25 lg:block"
+        className="pointer-events-none absolute top-32 right-[7%] hidden h-28 w-28 rotate-45 border border-brick-red/35 lg:block"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -139,16 +139,16 @@ export function HeroSection({ showcaseImages = [] }: HeroSectionProps) {
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, delay: 0.08 }}
-            className="inline-flex items-center justify-center gap-3 rounded-full border border-[#C6A15B]/40 bg-[#211A1C]/70 px-4 py-1.5 backdrop-blur-sm"
+            className="inline-flex items-center justify-center gap-3 rounded-full border border-muted-blue/40 bg-card/80 px-4 py-1.5 backdrop-blur-sm"
           >
-            <span className="inline-flex h-7 w-7 items-center justify-center overflow-hidden rounded-lg border border-[#C6A15B]/60 bg-[#E9DFC9]/95 p-0.5">
+            <span className="inline-flex h-7 w-7 items-center justify-center overflow-hidden rounded-lg border border-muted-blue/45 bg-surface p-0.5">
               <img
                 src={settings.logoUrl || '/consortium-logo.png'}
                 alt="Consortium emblem"
                 className="h-full w-full object-contain"
               />
             </span>
-            <span className="text-xs font-semibold uppercase tracking-[0.26em] text-[#D8C49A] sm:text-sm">
+            <span className="text-xs font-semibold uppercase tracking-[0.26em] text-light-grey sm:text-sm">
               {settings.heroEyebrow}
             </span>
           </motion.div>
@@ -163,12 +163,12 @@ export function HeroSection({ showcaseImages = [] }: HeroSectionProps) {
             <img
               src="/consortium-typo.png"
               alt={settings.campaignName}
-              className="mx-auto h-10 w-auto max-w-full object-contain drop-shadow-[0_6px_28px_rgba(33,26,28,0.8)] sm:h-14 md:h-16 lg:h-[4.5rem]"
+              className="mx-auto h-10 w-auto max-w-full object-contain drop-shadow-[0_6px_28px_rgba(20,21,22,0.85)] sm:h-14 md:h-16 lg:h-[4.5rem]"
             />
             {titleParts.accent && (
-              <span className="font-mono-num mt-3 inline-flex items-center gap-2 rounded-full border border-[#C6A15B]/45 bg-[#211A1C]/75 px-4 py-1 text-xs font-bold tracking-[0.28em] text-[#C6A15B] uppercase backdrop-blur-sm">
-                <span>1997 — 2027</span>
-                <span className="text-[#D8C49A]/50">•</span>
+              <span className="font-mono-num mt-3 inline-flex items-center gap-2 rounded-full border border-brick-red/50 bg-card/85 px-4 py-1 text-xs font-bold tracking-[0.28em] text-light-grey uppercase backdrop-blur-sm">
+                <span className="text-muted-blue">1997 — 2027</span>
+                <span className="text-soft-grey/50">•</span>
                 <span>Edition {titleParts.accent}</span>
               </span>
             )}
@@ -179,15 +179,15 @@ export function HeroSection({ showcaseImages = [] }: HeroSectionProps) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.22 }}
-            className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm font-medium text-[#E9DFC9] drop-shadow-sm"
+            className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm font-medium text-light-grey drop-shadow-sm"
           >
             <span className="inline-flex items-center gap-1.5">
-              <Calendar className="h-4 w-4 text-[#C6A15B]" />
+              <Calendar className="h-4 w-4 text-brick-red" />
               {formatDate(settings.campaignStartDate)} – {formatDate(settings.campaignEndDate)}
             </span>
-            <span className="hidden text-[#C6A15B]/60 sm:inline">•</span>
+            <span className="hidden text-muted-blue/70 sm:inline">•</span>
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-4 w-4 text-[#C6A15B]" />
+              <MapPin className="h-4 w-4 text-muted-blue" />
               {settings.venue}
             </span>
           </motion.div>
@@ -196,7 +196,7 @@ export function HeroSection({ showcaseImages = [] }: HeroSectionProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.28 }}
-            className="mt-3 text-base font-semibold tracking-tight text-[#D8C49A] drop-shadow-sm sm:text-lg"
+            className="mt-3 text-base font-semibold tracking-tight text-soft-grey drop-shadow-sm sm:text-lg"
           >
             {settings.tagline}
           </motion.p>
@@ -224,7 +224,7 @@ export function HeroSection({ showcaseImages = [] }: HeroSectionProps) {
             return (
               <div
                 key={`${panel.tag}-${idx}`}
-                className={`group relative aspect-[16/10] w-[260px] shrink-0 overflow-hidden rounded-xl border border-[#C6A15B]/40 bg-[#211A1C] shadow-xl transition duration-300 hover:z-20 hover:scale-[1.04] hover:rotate-0 hover:border-[#C6A15B] hover:shadow-2xl sm:w-[300px] lg:w-[320px] ${tiltClass}`}
+                className={`group relative aspect-[16/10] w-[260px] shrink-0 overflow-hidden rounded-xl border border-muted-blue/35 bg-card shadow-xl transition duration-300 hover:z-20 hover:scale-[1.04] hover:rotate-0 hover:border-brick-red hover:shadow-2xl sm:w-[300px] lg:w-[320px] ${tiltClass}`}
               >
                 {panel.url ? (
                   <>
@@ -233,23 +233,23 @@ export function HeroSection({ showcaseImages = [] }: HeroSectionProps) {
                       alt={panel.label}
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#35101D]/85 via-transparent to-transparent" />
-                    <span className="absolute right-3 bottom-2.5 left-3 truncate text-xs font-semibold text-[#E9DFC9]">
+                    <div className="absolute inset-0 bg-gradient-to-t from-canvas/90 via-transparent to-transparent" />
+                    <span className="absolute right-3 bottom-2.5 left-3 truncate text-xs font-semibold text-light-grey">
                       {panel.label}
                     </span>
                   </>
                 ) : (
                   <div
-                    className={`bg-editorial-grid flex h-full w-full flex-col justify-between bg-gradient-to-br ${panel.bg} p-4 text-[#E9DFC9]`}
+                    className={`bg-editorial-grid flex h-full w-full flex-col justify-between bg-gradient-to-br ${panel.bg} p-4 text-light-grey`}
                   >
-                    <span className="font-mono-num text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C6A15B]">
+                    <span className="font-mono-num text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-blue">
                       {panel.tag}
                     </span>
                     <div>
-                      <p className="font-display text-xl leading-tight font-bold tracking-tight text-[#D8C49A] sm:text-2xl">
+                      <p className="font-display text-xl leading-tight font-bold tracking-tight text-light-grey sm:text-2xl">
                         {panel.label}
                       </p>
-                      <p className="mt-1 text-[11px] text-[#E9DFC9]/70">
+                      <p className="mt-1 text-[11px] text-soft-grey">
                         {settings.organizationName}
                       </p>
                     </div>
@@ -267,13 +267,13 @@ export function HeroSection({ showcaseImages = [] }: HeroSectionProps) {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.32 }}
-          className="mx-auto flex max-w-2xl flex-col items-center justify-between gap-5 rounded-3xl border border-[#C6A15B]/35 bg-[#211A1C]/90 px-6 py-5 shadow-2xl backdrop-blur-md sm:flex-row sm:px-8"
+          className="mx-auto flex max-w-2xl flex-col items-center justify-between gap-5 rounded-3xl border border-muted-blue/35 bg-card/90 px-6 py-5 shadow-2xl backdrop-blur-md sm:flex-row sm:px-8"
         >
           <div className="text-center sm:text-left">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C6A15B]">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-brick-red">
               {countdown.ended ? 'Anniversary Summit' : '30th Anniversary'}
             </p>
-            <p className="mt-0.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#D8C49A]">
+            <p className="mt-0.5 text-xs font-semibold uppercase tracking-[0.2em] text-light-grey">
               {countdown.ended ? 'Is Live Now' : 'Begins In'}
             </p>
           </div>
@@ -289,7 +289,7 @@ export function HeroSection({ showcaseImages = [] }: HeroSectionProps) {
               return (
                 <div
                   key={unit.label}
-                  className="flex min-w-[62px] flex-col items-center overflow-hidden rounded-xl border border-[#C6A15B]/25 bg-[#35101D]/85 px-3 py-2.5 sm:min-w-[74px]"
+                  className="flex min-w-[62px] flex-col items-center overflow-hidden rounded-xl border border-muted-blue/25 bg-surface px-3 py-2.5 sm:min-w-[74px]"
                 >
                   <AnimatePresence mode="popLayout" initial={false}>
                     <motion.span
@@ -298,12 +298,12 @@ export function HeroSection({ showcaseImages = [] }: HeroSectionProps) {
                       animate={{ y: 0, opacity: 1 }}
                       exit={{ y: 8, opacity: 0 }}
                       transition={{ duration: 0.22 }}
-                      className="font-mono-num text-2xl font-bold text-[#E9DFC9] sm:text-3xl"
+                      className="font-mono-num text-2xl font-bold text-light-grey sm:text-3xl"
                     >
                       {formatted}
                     </motion.span>
                   </AnimatePresence>
-                  <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D8C49A]/75">
+                  <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-soft-grey">
                     {unit.label}
                   </span>
                 </div>
@@ -324,7 +324,7 @@ export function HeroSection({ showcaseImages = [] }: HeroSectionProps) {
             whileTap={{ scale: 0.98 }}
             type="button"
             onClick={() => scrollTo('#projects')}
-            className="inline-flex items-center gap-2 rounded-full bg-[#C6A15B] px-6 py-3 text-sm font-semibold text-[#211A1C] shadow-md transition hover:bg-[#D8C49A]"
+            className="inline-flex items-center gap-2 rounded-full bg-brick-red px-6 py-3 text-sm font-semibold text-light-grey shadow-md transition hover:bg-brick-red-hover"
           >
             Register Now
             <ArrowRight className="h-4 w-4" />
@@ -335,10 +335,10 @@ export function HeroSection({ showcaseImages = [] }: HeroSectionProps) {
             whileTap={{ scale: 0.98 }}
             type="button"
             onClick={() => scrollTo('#projects')}
-            className="inline-flex items-center gap-2 rounded-full border border-[#C6A15B]/55 bg-[#211A1C]/50 px-6 py-3 text-sm font-semibold text-[#D8C49A] backdrop-blur-sm transition hover:border-[#C6A15B] hover:bg-[#541B2B]/60"
+            className="inline-flex items-center gap-2 rounded-full bg-muted-blue px-6 py-3 text-sm font-semibold text-[#EAEAEA] shadow-md transition hover:bg-muted-blue-hover"
           >
             Explore Projects
-            <ArrowRight className="h-4 w-4 text-[#C6A15B]" />
+            <ArrowRight className="h-4 w-4" />
           </motion.button>
 
           <motion.button
@@ -346,10 +346,10 @@ export function HeroSection({ showcaseImages = [] }: HeroSectionProps) {
             whileTap={{ scale: 0.98 }}
             type="button"
             onClick={() => scrollTo('#schedule')}
-            className="inline-flex items-center gap-2 rounded-full border border-[#C6A15B]/55 bg-[#211A1C]/50 px-6 py-3 text-sm font-semibold text-[#D8C49A] backdrop-blur-sm transition hover:border-[#C6A15B] hover:bg-[#541B2B]/60"
+            className="inline-flex items-center gap-2 rounded-full bg-muted-blue px-6 py-3 text-sm font-semibold text-[#EAEAEA] shadow-md transition hover:bg-muted-blue-hover"
           >
             Event Schedule
-            <ArrowRight className="h-4 w-4 text-[#C6A15B]" />
+            <ArrowRight className="h-4 w-4" />
           </motion.button>
 
           <motion.button
@@ -357,7 +357,7 @@ export function HeroSection({ showcaseImages = [] }: HeroSectionProps) {
             whileTap={{ scale: 0.98 }}
             type="button"
             onClick={() => scrollTo('#brochure')}
-            className="inline-flex items-center gap-2 rounded-full bg-[#C6A15B] px-6 py-3 text-sm font-semibold text-[#211A1C] shadow-md transition hover:bg-[#D8C49A]"
+            className="inline-flex items-center gap-2 rounded-full bg-brick-red px-6 py-3 text-sm font-semibold text-light-grey shadow-md transition hover:bg-brick-red-hover"
           >
             Get Brochure
             <ArrowRight className="h-4 w-4" />

@@ -53,26 +53,34 @@ export function StatsSection({
       label: 'Published Projects',
       value: totalProjects,
       sub: 'Flagship initiatives & programs',
+      accent: 'text-brick-red',
+      border: 'border-brick-red/50',
     },
     {
       label: 'Total Registrations',
       value: totalRegistrations,
       sub: 'Verified campaign sign-ups',
+      accent: 'text-muted-blue',
+      border: 'border-muted-blue/50',
     },
     {
       label: 'Total Participants',
       value: totalParticipants,
       sub: 'Across all active programs',
+      accent: 'text-brick-red',
+      border: 'border-brick-red/50',
     },
     {
       label: 'Scheduled Events',
       value: totalEvents,
       sub: 'Sessions, forums & showcases',
+      accent: 'text-muted-blue',
+      border: 'border-muted-blue/50',
     },
   ];
 
   return (
-    <section className="border-y border-[#C6A15B]/25 bg-gradient-to-r from-[#541B2B] via-[#35101D] to-[#541B2B] py-16 text-[#E9DFC9]">
+    <section className="border-y border-muted-blue/25 bg-card py-16 text-light-grey">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item, idx) => (
@@ -82,15 +90,15 @@ export function StatsSection({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: idx * 0.06 }}
-              className="relative border-l border-[#C6A15B]/40 pl-6"
+              className={`relative border-l-2 ${item.border} pl-6`}
             >
-              <div className="text-4xl font-semibold tracking-tight text-[#C6A15B] sm:text-5xl">
+              <div className={`text-4xl font-semibold tracking-tight sm:text-5xl ${item.accent}`}>
                 <AnimatedCounter value={item.value} />
               </div>
-              <p className="mt-2 text-sm font-semibold tracking-wide text-[#D8C49A]">
+              <p className="mt-2 text-sm font-semibold tracking-wide text-light-grey">
                 {item.label}
               </p>
-              <p className="mt-0.5 text-xs text-[#E9DFC9]/70">{item.sub}</p>
+              <p className="mt-0.5 text-xs text-soft-grey">{item.sub}</p>
             </motion.div>
           ))}
         </div>

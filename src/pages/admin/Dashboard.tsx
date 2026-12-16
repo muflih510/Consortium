@@ -84,13 +84,13 @@ export function Dashboard() {
   }, [projects, counters]);
 
   const statCards = [
-    { label: 'Total Projects', value: projects.length, accent: 'text-[#D8C49A]' },
-    { label: 'Published Projects', value: publishedCount, accent: 'text-[#C6A15B]' },
-    { label: 'Draft Projects', value: draftCount, accent: 'text-[#D8C49A]/85' },
-    { label: 'Total Registrations', value: totalRegs, accent: 'text-[#E9DFC9]' },
-    { label: "Today's Registrations", value: todayRegs, accent: 'text-[#C6A15B]' },
-    { label: 'Gallery Photos', value: galleryCount, accent: 'text-[#E9DFC9]' },
-    { label: 'Live Updates', value: updatesCount, accent: 'text-[#E9DFC9]' },
+    { label: 'Total Projects', value: projects.length, accent: 'text-light-grey' },
+    { label: 'Published Projects', value: publishedCount, accent: 'text-muted-blue' },
+    { label: 'Draft Projects', value: draftCount, accent: 'text-soft-grey' },
+    { label: 'Total Registrations', value: totalRegs, accent: 'text-brick-red' },
+    { label: "Today's Registrations", value: todayRegs, accent: 'text-muted-blue' },
+    { label: 'Gallery Photos', value: galleryCount, accent: 'text-light-grey' },
+    { label: 'Live Updates', value: updatesCount, accent: 'text-light-grey' },
   ];
 
   return (
@@ -100,7 +100,7 @@ export function Dashboard() {
       actions={
         <Link
           to="/admin/projects/new"
-          className="inline-flex items-center gap-2 rounded-full bg-[#C6A15B] px-5 py-2.5 text-xs font-semibold text-[#211A1C] transition hover:bg-[#D8C49A]"
+          className="inline-flex items-center gap-2 rounded-full bg-brick-red px-5 py-2.5 text-xs font-semibold text-light-grey transition hover:bg-brick-red-hover"
         >
           <Plus className="h-4 w-4" />
           New Project
@@ -112,9 +112,9 @@ export function Dashboard() {
         {statCards.map((card) => (
           <div
             key={card.label}
-            className="rounded-2xl border border-[#C6A15B]/25 bg-[#35101D]/80 p-5 shadow-sm"
+            className="rounded-2xl border border-muted-blue/25 bg-card p-5 shadow-sm"
           >
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#D8C49A]/70">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-soft-grey">
               {card.label}
             </p>
             <p className={`font-mono-num mt-2 text-3xl font-bold ${card.accent}`}>
@@ -157,18 +157,18 @@ export function Dashboard() {
             <Link
               key={action.to}
               to={action.to}
-              className="group flex items-center justify-between rounded-2xl border border-[#C6A15B]/25 bg-[#35101D]/65 p-4 transition hover:border-[#C6A15B] hover:bg-[#541B2B]/65"
+              className="group flex items-center justify-between rounded-2xl border border-muted-blue/25 bg-card p-4 transition hover:border-brick-red/60 hover:bg-surface"
             >
               <div className="flex items-center gap-3.5">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#C6A15B]/40 bg-[#211A1C] text-[#C6A15B]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-muted-blue/40 bg-surface text-muted-blue">
                   <Icon className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-[#D8C49A]">{action.label}</p>
-                  <p className="text-xs text-[#E9DFC9]/65">{action.desc}</p>
+                  <p className="text-sm font-semibold text-light-grey">{action.label}</p>
+                  <p className="text-xs text-soft-grey">{action.desc}</p>
                 </div>
               </div>
-              <ArrowUpRight className="h-4 w-4 text-[#C6A15B]/60 transition group-hover:text-[#C6A15B]" />
+              <ArrowUpRight className="h-4 w-4 text-soft-grey transition group-hover:text-brick-red" />
             </Link>
           );
         })}
@@ -176,19 +176,19 @@ export function Dashboard() {
 
       {/* Charts & Recent Activity */}
       <div className="mt-8 grid gap-6 lg:grid-cols-12">
-        <div className="rounded-2xl border border-[#C6A15B]/25 bg-[#35101D]/70 p-6 lg:col-span-7">
+        <div className="rounded-2xl border border-muted-blue/25 bg-card p-6 lg:col-span-7">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="font-display text-2xl font-semibold text-[#D8C49A]">
+              <h2 className="font-display text-2xl font-semibold text-light-grey">
                 Registrations by Project
               </h2>
-              <p className="text-xs text-[#E9DFC9]/70">
+              <p className="text-xs text-soft-grey">
                 Active participant counts tracked via projectCounters
               </p>
             </div>
             <Link
               to="/admin/registrations"
-              className="text-xs font-semibold text-[#C6A15B] hover:underline"
+              className="text-xs font-semibold text-muted-blue hover:underline"
             >
               Manage All →
             </Link>
@@ -196,25 +196,25 @@ export function Dashboard() {
 
           <div className="mt-6 h-72 w-full">
             {chartData.length === 0 ? (
-              <div className="flex h-full items-center justify-center rounded-xl border border-[#C6A15B]/15 bg-[#211A1C]/70 text-sm text-[#D8C49A]/65">
+              <div className="flex h-full items-center justify-center rounded-xl border border-light-grey/10 bg-surface text-sm text-soft-grey">
                 Create projects to visualize registration counts.
               </div>
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData} margin={{ top: 10, right: 10, left: -16, bottom: 10 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(198,161,91,0.15)" />
-                  <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#D8C49A' }} />
-                  <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#D8C49A' }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(212,212,212,0.1)" />
+                  <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#D4D4D4' }} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#D4D4D4' }} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#211A1C',
-                      borderColor: '#C6A15B',
+                      backgroundColor: '#141516',
+                      borderColor: '#6399A9',
                       borderRadius: '12px',
-                      color: '#E9DFC9',
+                      color: '#D4D4D4',
                       fontSize: '12px',
                     }}
                   />
-                  <Bar dataKey="registrations" fill="#C6A15B" radius={[8, 8, 0, 0]} />
+                  <Bar dataKey="registrations" fill="#AB332E" radius={[8, 8, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -222,22 +222,22 @@ export function Dashboard() {
         </div>
 
         {/* Project Overview List */}
-        <div className="rounded-2xl border border-[#C6A15B]/25 bg-[#35101D]/70 p-6 lg:col-span-5">
+        <div className="rounded-2xl border border-muted-blue/25 bg-card p-6 lg:col-span-5">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-2xl font-semibold text-[#D8C49A]">
+            <h2 className="font-display text-2xl font-semibold text-light-grey">
               Recent Project Activity
             </h2>
             <Link
               to="/admin/projects"
-              className="text-xs font-semibold text-[#C6A15B] hover:underline"
+              className="text-xs font-semibold text-muted-blue hover:underline"
             >
               View All →
             </Link>
           </div>
 
-          <div className="mt-4 divide-y divide-[#C6A15B]/15">
+          <div className="mt-4 divide-y divide-light-grey/10">
             {projects.length === 0 ? (
-              <p className="py-8 text-center text-sm text-[#D8C49A]/65">
+              <p className="py-8 text-center text-sm text-soft-grey">
                 No projects created yet.
               </p>
             ) : (
@@ -246,19 +246,19 @@ export function Dashboard() {
                   <div className="min-w-0">
                     <Link
                       to={`/admin/projects/${p.id}/edit`}
-                      className="block truncate text-sm font-semibold text-[#E9DFC9] hover:text-[#C6A15B]"
+                      className="block truncate text-sm font-semibold text-light-grey hover:text-muted-blue"
                     >
                       {p.title}
                     </Link>
-                    <p className="text-xs text-[#D8C49A]/70">
+                    <p className="text-xs text-soft-grey">
                       {p.category} • {counters[p.id] || 0} registered
                     </p>
                   </div>
                   <span
                     className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
                       p.status === 'published'
-                        ? 'border-[#C6A15B]/50 bg-[#211A1C] text-[#C6A15B]'
-                        : 'border-[#92764B]/40 bg-[#541B2B] text-[#D8C49A]'
+                        ? 'border-muted-blue/50 bg-muted-blue/20 text-light-grey'
+                        : 'border-brick-red/45 bg-brick-red/15 text-soft-grey'
                     }`}
                   >
                     {p.status}
@@ -271,17 +271,17 @@ export function Dashboard() {
       </div>
 
       {/* Recent Registrations Table */}
-      <div className="mt-6 rounded-2xl border border-[#C6A15B]/25 bg-[#35101D]/70 p-6">
+      <div className="mt-6 rounded-2xl border border-muted-blue/25 bg-card p-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Users className="h-5 w-5 text-[#C6A15B]" />
-            <h2 className="font-display text-2xl font-semibold text-[#D8C49A]">
+            <Users className="h-5 w-5 text-muted-blue" />
+            <h2 className="font-display text-2xl font-semibold text-light-grey">
               Recent Registrations
             </h2>
           </div>
           <Link
             to="/admin/registrations"
-            className="text-xs font-semibold text-[#C6A15B] hover:underline"
+            className="text-xs font-semibold text-muted-blue hover:underline"
           >
             Open Registration Manager →
           </Link>
@@ -290,7 +290,7 @@ export function Dashboard() {
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-[#C6A15B]/20 text-[11px] uppercase tracking-wider text-[#C6A15B]">
+              <tr className="border-b border-light-grey/10 text-[11px] uppercase tracking-wider text-muted-blue">
                 <th className="py-3 pr-4">Reg ID</th>
                 <th className="py-3 pr-4">Participant</th>
                 <th className="py-3 pr-4">Project</th>
@@ -299,30 +299,30 @@ export function Dashboard() {
                 <th className="py-3">Submitted</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#C6A15B]/15">
+            <tbody className="divide-y divide-light-grey/10">
               {recentRegs.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-8 text-center text-sm text-[#D8C49A]/65">
+                  <td colSpan={6} className="py-8 text-center text-sm text-soft-grey">
                     No registrations recorded yet.
                   </td>
                 </tr>
               ) : (
                 recentRegs.map((reg) => (
-                  <tr key={reg.id} className="hover:bg-[#541B2B]/40">
-                    <td className="font-mono-num py-3 pr-4 text-xs font-semibold text-[#C6A15B]">
+                  <tr key={reg.id} className="hover:bg-surface">
+                    <td className="font-mono-num py-3 pr-4 text-xs font-semibold text-brick-red">
                       {reg.registrationNumber}
                     </td>
-                    <td className="py-3 pr-4 font-medium text-[#E9DFC9]">{reg.name}</td>
-                    <td className="py-3 pr-4 text-[#D8C49A]/85">{reg.projectTitle}</td>
-                    <td className="font-mono-num py-3 pr-4 text-xs text-[#D8C49A]/80">
+                    <td className="py-3 pr-4 font-medium text-light-grey">{reg.name}</td>
+                    <td className="py-3 pr-4 text-soft-grey">{reg.projectTitle}</td>
+                    <td className="font-mono-num py-3 pr-4 text-xs text-soft-grey">
                       {reg.mobile}
                     </td>
                     <td className="py-3 pr-4">
-                      <span className="rounded-full border border-[#C6A15B]/35 bg-[#211A1C] px-2.5 py-0.5 text-[11px] font-semibold text-[#D8C49A]">
+                      <span className="rounded-full border border-muted-blue/35 bg-surface px-2.5 py-0.5 text-[11px] font-semibold text-light-grey">
                         {reg.status}
                       </span>
                     </td>
-                    <td className="py-3 text-xs text-[#E9DFC9]/65">
+                    <td className="py-3 text-xs text-soft-grey">
                       {formatDateTime(reg.createdAt)}
                     </td>
                   </tr>

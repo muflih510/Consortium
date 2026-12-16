@@ -54,23 +54,23 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               initial={{ opacity: 0, y: 18, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
-              className="pointer-events-auto flex items-start gap-3 rounded-xl border border-[#C6A15B]/40 bg-[#211A1C] p-4 text-[#E9DFC9] shadow-2xl"
+              className="pointer-events-auto flex items-start gap-3 rounded-xl border border-muted-blue/40 bg-card p-4 text-light-grey shadow-2xl"
             >
               {toast.type === 'success' && (
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#C6A15B]" />
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-muted-blue" />
               )}
               {toast.type === 'error' && (
-                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" />
+                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-brick-red" />
               )}
               {toast.type === 'info' && (
-                <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#D8C49A]" />
+                <Info className="mt-0.5 h-5 w-5 shrink-0 text-soft-grey" />
               )}
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold tracking-tight text-[#D8C49A]">
+                <p className="text-sm font-semibold tracking-tight text-light-grey">
                   {toast.title}
                 </p>
                 {toast.message && (
-                  <p className="mt-0.5 text-xs leading-relaxed text-[#E9DFC9]/80">
+                  <p className="mt-0.5 text-xs leading-relaxed text-soft-grey">
                     {toast.message}
                   </p>
                 )}
@@ -78,7 +78,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 onClick={() => removeToast(toast.id)}
-                className="rounded-md p-1 text-[#D8C49A]/70 transition hover:bg-[#541B2B]/40 hover:text-[#E9DFC9]"
+                className="rounded-md p-1 text-soft-grey transition hover:bg-surface hover:text-light-grey"
                 aria-label="Close notification"
               >
                 <X className="h-4 w-4" />

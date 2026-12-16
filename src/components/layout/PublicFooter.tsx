@@ -18,7 +18,7 @@ export function PublicFooter() {
   };
 
   return (
-    <footer className="border-t border-[#C6A15B]/25 bg-[#35101D] text-[#E9DFC9]">
+    <footer className="border-t border-muted-blue/20 bg-canvas text-light-grey">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -28,10 +28,10 @@ export function PublicFooter() {
               campaignName={settings.campaignName}
               organizationName={settings.organizationName}
             />
-            <p className="mt-5 max-w-md font-display text-2xl font-medium text-[#D8C49A]">
+            <p className="mt-5 max-w-md font-display text-2xl font-medium text-light-grey">
               “{settings.tagline}”
             </p>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-[#E9DFC9]/75">
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-soft-grey">
               {settings.secondaryTagline} — Celebrating three decades of scholarship, community,
               and purposeful leadership at {settings.organizationName}.
             </p>
@@ -41,7 +41,7 @@ export function PublicFooter() {
                   href={settings.instagramUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C6A15B]/35 text-[#D8C49A] transition hover:border-[#C6A15B] hover:bg-[#C6A15B] hover:text-[#211A1C]"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-muted-blue/40 text-light-grey transition hover:border-brick-red hover:bg-brick-red"
                   aria-label="Instagram"
                 >
                   <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -56,7 +56,7 @@ export function PublicFooter() {
                   href={settings.facebookUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C6A15B]/35 text-[#D8C49A] transition hover:border-[#C6A15B] hover:bg-[#C6A15B] hover:text-[#211A1C]"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-muted-blue/40 text-light-grey transition hover:border-brick-red hover:bg-brick-red"
                   aria-label="Facebook"
                 >
                   <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -69,7 +69,7 @@ export function PublicFooter() {
                   href={settings.youtubeUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C6A15B]/35 text-[#D8C49A] transition hover:border-[#C6A15B] hover:bg-[#C6A15B] hover:text-[#211A1C]"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-muted-blue/40 text-light-grey transition hover:border-brick-red hover:bg-brick-red"
                   aria-label="YouTube"
                 >
                   <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -82,10 +82,10 @@ export function PublicFooter() {
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A15B]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-blue">
               Explore Campaign
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#D8C49A]/80">
+            <ul className="mt-4 space-y-2.5 text-sm text-soft-grey">
               {[
                 ['About Campaign', '#about'],
                 ['Projects & Programs', '#projects'],
@@ -98,7 +98,7 @@ export function PublicFooter() {
                   <button
                     type="button"
                     onClick={() => goSection(hash)}
-                    className="transition hover:text-[#C6A15B]"
+                    className="transition hover:text-light-grey"
                   >
                     {label}
                   </button>
@@ -108,32 +108,32 @@ export function PublicFooter() {
           </div>
 
           <div className="md:col-span-4">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A15B]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-blue">
               Campaign Secretariat
             </h3>
-            <ul className="mt-4 space-y-3.5 text-sm text-[#D8C49A]/85">
+            <ul className="mt-4 space-y-3.5 text-sm text-soft-grey">
               <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C6A15B]" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brick-red" />
                 <span>{settings.address}</span>
               </li>
               <li className="flex items-center gap-3">
-                <Mail className="h-4 w-4 shrink-0 text-[#C6A15B]" />
-                <a href={`mailto:${settings.contactEmail}`} className="hover:text-[#E9DFC9]">
+                <Mail className="h-4 w-4 shrink-0 text-brick-red" />
+                <a href={`mailto:${settings.contactEmail}`} className="hover:text-light-grey">
                   {settings.contactEmail}
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <Phone className="h-4 w-4 shrink-0 text-[#C6A15B]" />
-                <a href={`tel:${settings.contactPhone}`} className="hover:text-[#E9DFC9]">
+                <Phone className="h-4 w-4 shrink-0 text-brick-red" />
+                <a href={`tel:${settings.contactPhone}`} className="hover:text-light-grey">
                   {settings.contactPhone}
                 </a>
               </li>
             </ul>
 
-            <div className="mt-6 border-t border-[#C6A15B]/15 pt-5">
+            <div className="mt-6 border-t border-light-grey/10 pt-5">
               <Link
                 to="/admin/login"
-                className="inline-flex items-center gap-2 text-xs font-medium text-[#D8C49A]/70 transition hover:text-[#C6A15B]"
+                className="inline-flex items-center gap-2 text-xs font-medium text-soft-grey transition hover:text-muted-blue"
               >
                 <ShieldCheck className="h-3.5 w-3.5" />
                 Campaign Admin Portal
@@ -142,11 +142,11 @@ export function PublicFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#C6A15B]/15 pt-8 text-xs text-[#D8C49A]/75 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-light-grey/10 pt-8 text-xs text-soft-grey sm:flex-row">
           <p>
             © {new Date().getFullYear()} {settings.organizationName}. All rights reserved.
           </p>
-          <p className="font-mono-num tracking-wider text-[#C6A15B]">
+          <p className="font-mono-num tracking-wider text-muted-blue">
             {settings.campaignName} • EST. 1997 — 2027
           </p>
         </div>

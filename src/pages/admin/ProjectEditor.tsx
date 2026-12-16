@@ -169,6 +169,10 @@ export function ProjectEditor() {
     );
   }
 
+  const inputClass =
+    'mt-1.5 w-full rounded-xl border border-muted-blue/35 bg-surface px-4 py-2.5 text-sm text-light-grey placeholder:text-soft-grey/45 focus:border-muted-blue focus:outline-none';
+  const labelClass = 'text-xs font-semibold uppercase tracking-wider text-muted-blue';
+
   return (
     <AdminLayout
       title={isEditing ? 'Edit Project' : 'Create Project'}
@@ -176,7 +180,7 @@ export function ProjectEditor() {
       actions={
         <Link
           to="/admin/projects"
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#C6A15B]/45 px-4 py-2 text-xs font-semibold text-[#D8C49A] hover:bg-[#541B2B]"
+          className="inline-flex items-center gap-1.5 rounded-full bg-muted-blue px-4 py-2 text-xs font-semibold text-[#EAEAEA] hover:bg-muted-blue-hover"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to Projects
@@ -185,30 +189,26 @@ export function ProjectEditor() {
     >
       <form onSubmit={(e) => submitWithStatus(status, e)} className="space-y-8">
         {/* Core Info */}
-        <section className="rounded-2xl border border-[#C6A15B]/25 bg-[#35101D]/75 p-6 shadow-sm">
-          <h2 className="font-display text-2xl font-semibold text-[#D8C49A]">
+        <section className="rounded-2xl border border-muted-blue/25 bg-card p-6 shadow-sm">
+          <h2 className="font-display text-2xl font-semibold text-light-grey">
             1. Project Identity & Descriptions
           </h2>
 
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
             <div>
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">
-                Project Title *
-              </label>
+              <label className={labelClass}>Project Title *</label>
               <input
                 type="text"
                 required
                 value={title}
                 onChange={(e) => handleTitleChange(e.target.value)}
                 placeholder="e.g., National Academic Conclave"
-                className="mt-1.5 w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2.5 text-sm text-[#E9DFC9]"
+                className={inputClass}
               />
             </div>
 
             <div>
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">
-                Project Slug (URL)
-              </label>
+              <label className={labelClass}>Project Slug (URL)</label>
               <input
                 type="text"
                 value={slug}
@@ -217,19 +217,17 @@ export function ProjectEditor() {
                   setSlug(slugify(e.target.value));
                 }}
                 placeholder="national-academic-conclave"
-                className="font-mono-num mt-1.5 w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2.5 text-sm text-[#E9DFC9]"
+                className={`font-mono-num ${inputClass}`}
               />
             </div>
 
             <div>
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">
-                Category
-              </label>
+              <label className={labelClass}>Category</label>
               <input
                 list="project-categories"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2.5 text-sm text-[#E9DFC9]"
+                className={inputClass}
               />
               <datalist id="project-categories">
                 {PROJECT_CATEGORY_SUGGESTIONS.map((c) => (
@@ -239,13 +237,11 @@ export function ProjectEditor() {
             </div>
 
             <div>
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">
-                Publication Status
-              </label>
+              <label className={labelClass}>Publication Status</label>
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as ProjectStatus)}
-                className="mt-1.5 w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2.5 text-sm text-[#E9DFC9]"
+                className={inputClass}
               >
                 <option value="draft">Draft (Hidden from public)</option>
                 <option value="published">Published (Live on website)</option>
@@ -253,54 +249,48 @@ export function ProjectEditor() {
             </div>
 
             <div className="sm:col-span-2">
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">
-                Short Description (Card Summary)
-              </label>
+              <label className={labelClass}>Short Description (Card Summary)</label>
               <textarea
                 rows={2}
                 value={shortDescription}
                 onChange={(e) => setShortDescription(e.target.value)}
                 placeholder="Concise 1-2 sentence summary shown on project cards..."
-                className="mt-1.5 w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2.5 text-sm text-[#E9DFC9]"
+                className={inputClass}
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">
-                Full Description
-              </label>
+              <label className={labelClass}>Full Description</label>
               <textarea
                 rows={5}
                 value={fullDescription}
                 onChange={(e) => setFullDescription(e.target.value)}
                 placeholder="Detailed overview, themes, eligibility, and highlights..."
-                className="mt-1.5 w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2.5 text-sm text-[#E9DFC9]"
+                className={inputClass}
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">
-                Instructions & Guidelines
-              </label>
+              <label className={labelClass}>Instructions & Guidelines</label>
               <textarea
                 rows={3}
                 value={instructions}
                 onChange={(e) => setInstructions(e.target.value)}
                 placeholder="Reporting time, dress code, submission rules, or prerequisites..."
-                className="mt-1.5 w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2.5 text-sm text-[#E9DFC9]"
+                className={inputClass}
               />
             </div>
           </div>
         </section>
 
         {/* Cover Image */}
-        <section className="rounded-2xl border border-[#C6A15B]/25 bg-[#35101D]/75 p-6 shadow-sm">
-          <h2 className="font-display text-2xl font-semibold text-[#D8C49A]">
+        <section className="rounded-2xl border border-muted-blue/25 bg-card p-6 shadow-sm">
+          <h2 className="font-display text-2xl font-semibold text-light-grey">
             2. Cover Visual (Cloudinary)
           </h2>
           <div className="mt-4 grid items-center gap-6 sm:grid-cols-12">
             <div className="space-y-3 sm:col-span-7">
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#C6A15B] px-5 py-2.5 text-xs font-semibold text-[#211A1C] hover:bg-[#D8C49A]">
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-brick-red px-5 py-2.5 text-xs font-semibold text-light-grey hover:bg-brick-red-hover">
                 <Upload className="h-4 w-4" />
                 {uploadPct !== null ? `Uploading ${uploadPct}%...` : 'Upload Cover Image'}
                 <input
@@ -311,13 +301,13 @@ export function ProjectEditor() {
                 />
               </label>
               <div>
-                <label className="block text-xs text-[#D8C49A]/75">Or paste image URL</label>
+                <label className="block text-xs text-soft-grey">Or paste image URL</label>
                 <input
                   type="url"
                   value={coverImage}
                   onChange={(e) => setCoverImage(e.target.value)}
                   placeholder="https://res.cloudinary.com/..."
-                  className="mt-1 w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2 text-xs text-[#E9DFC9]"
+                  className="mt-1 w-full rounded-xl border border-muted-blue/35 bg-surface px-4 py-2 text-xs text-light-grey"
                 />
               </div>
             </div>
@@ -326,10 +316,10 @@ export function ProjectEditor() {
                 <img
                   src={coverImage}
                   alt="Cover preview"
-                  className="aspect-[16/10] w-full rounded-xl border border-[#C6A15B]/30 object-cover"
+                  className="aspect-[16/10] w-full rounded-xl border border-muted-blue/30 object-cover"
                 />
               ) : (
-                <div className="flex aspect-[16/10] items-center justify-center rounded-xl border border-dashed border-[#C6A15B]/30 bg-[#211A1C] text-xs text-[#D8C49A]/50">
+                <div className="flex aspect-[16/10] items-center justify-center rounded-xl border border-dashed border-muted-blue/30 bg-surface text-xs text-soft-grey">
                   No cover image uploaded
                 </div>
               )}
@@ -338,90 +328,76 @@ export function ProjectEditor() {
         </section>
 
         {/* Event & Registration Logistics */}
-        <section className="rounded-2xl border border-[#C6A15B]/25 bg-[#35101D]/75 p-6 shadow-sm">
-          <h2 className="font-display text-2xl font-semibold text-[#D8C49A]">
+        <section className="rounded-2xl border border-muted-blue/25 bg-card p-6 shadow-sm">
+          <h2 className="font-display text-2xl font-semibold text-light-grey">
             3. Event & Registration Windows
           </h2>
           <div className="mt-5 grid gap-5 sm:grid-cols-3">
             <div>
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">
-                Event Date
-              </label>
+              <label className={labelClass}>Event Date</label>
               <input
                 type="date"
                 value={eventDate}
                 onChange={(e) => setEventDate(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2.5 text-sm text-[#E9DFC9]"
+                className={inputClass}
               />
             </div>
             <div>
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">
-                Start Time
-              </label>
+              <label className={labelClass}>Start Time</label>
               <input
                 type="time"
                 value={startTime}
                 onChange={(e) => setStartTime(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2.5 text-sm text-[#E9DFC9]"
+                className={inputClass}
               />
             </div>
             <div>
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">
-                End Time
-              </label>
+              <label className={labelClass}>End Time</label>
               <input
                 type="time"
                 value={endTime}
                 onChange={(e) => setEndTime(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2.5 text-sm text-[#E9DFC9]"
+                className={inputClass}
               />
             </div>
 
             <div className="sm:col-span-3">
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">
-                Venue
-              </label>
+              <label className={labelClass}>Venue</label>
               <input
                 type="text"
                 value={venue}
                 onChange={(e) => setVenue(e.target.value)}
                 placeholder="e.g., Main Auditorium, Consortium Campus"
-                className="mt-1.5 w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2.5 text-sm text-[#E9DFC9]"
+                className={inputClass}
               />
             </div>
 
             <div>
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">
-                Registration Start Date
-              </label>
+              <label className={labelClass}>Registration Start Date</label>
               <input
                 type="date"
                 value={registrationStartDate}
                 onChange={(e) => setRegistrationStartDate(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2.5 text-sm text-[#E9DFC9]"
+                className={inputClass}
               />
             </div>
             <div>
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">
-                Registration Deadline
-              </label>
+              <label className={labelClass}>Registration Deadline</label>
               <input
                 type="date"
                 value={registrationDeadline}
                 onChange={(e) => setRegistrationDeadline(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2.5 text-sm text-[#E9DFC9]"
+                className={inputClass}
               />
             </div>
             <div>
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">
-                Max Participants (0 = Unlimited)
-              </label>
+              <label className={labelClass}>Max Participants (0 = Unlimited)</label>
               <input
                 type="number"
                 min={0}
                 value={maxParticipants}
                 onChange={(e) => setMaxParticipants(Number(e.target.value))}
-                className="mt-1.5 w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2.5 text-sm text-[#E9DFC9]"
+                className={inputClass}
               />
             </div>
           </div>
@@ -432,20 +408,20 @@ export function ProjectEditor() {
               type="checkbox"
               checked={registrationEnabled}
               onChange={(e) => setRegistrationEnabled(e.target.checked)}
-              className="h-4 w-4 accent-[#C6A15B]"
+              className="h-4 w-4 accent-[#AB332E]"
             />
-            <label htmlFor="reg-enabled" className="text-sm font-medium text-[#E9DFC9]">
+            <label htmlFor="reg-enabled" className="text-sm font-medium text-light-grey">
               Enable online registration for this project
             </label>
           </div>
         </section>
 
         {/* Dynamic Registration Field Builder */}
-        <section className="rounded-2xl border border-[#C6A15B]/25 bg-[#35101D]/75 p-6 shadow-sm">
-          <h2 className="font-display text-2xl font-semibold text-[#D8C49A]">
+        <section className="rounded-2xl border border-muted-blue/25 bg-card p-6 shadow-sm">
+          <h2 className="font-display text-2xl font-semibold text-light-grey">
             4. Dynamic Registration Form Builder
           </h2>
-          <p className="mt-1 text-xs text-[#E9DFC9]/70">
+          <p className="mt-1 text-xs text-soft-grey">
             Customize fields collected when participants register for this specific project.
           </p>
           <div className="mt-5">
@@ -462,7 +438,7 @@ export function ProjectEditor() {
             type="button"
             disabled={saving}
             onClick={() => submitWithStatus('draft')}
-            className="rounded-full border border-[#C6A15B]/50 px-6 py-3 text-sm font-semibold text-[#D8C49A] hover:bg-[#541B2B]"
+            className="rounded-full bg-muted-blue px-6 py-3 text-sm font-semibold text-[#EAEAEA] hover:bg-muted-blue-hover"
           >
             Save as Draft
           </button>
@@ -470,7 +446,7 @@ export function ProjectEditor() {
             type="button"
             disabled={saving}
             onClick={() => submitWithStatus('published')}
-            className="inline-flex items-center gap-2 rounded-full bg-[#C6A15B] px-7 py-3 text-sm font-semibold text-[#211A1C] shadow-md hover:bg-[#D8C49A]"
+            className="inline-flex items-center gap-2 rounded-full bg-brick-red px-7 py-3 text-sm font-semibold text-light-grey shadow-md hover:bg-brick-red-hover"
           >
             <Save className="h-4 w-4" />
             {saving ? 'Saving...' : 'Save & Publish Project'}

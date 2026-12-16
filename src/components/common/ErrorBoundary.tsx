@@ -24,17 +24,17 @@ export class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[#35101D] px-6 text-[#E9DFC9]">
-          <div className="max-w-md rounded-2xl border border-[#C6A15B]/35 bg-[#211A1C] p-8 text-center shadow-2xl">
-            <AlertTriangle className="mx-auto h-10 w-10 text-[#C6A15B]" />
-            <h1 className="mt-4 font-display text-3xl font-semibold text-[#D8C49A]">
+        <div className="flex min-h-screen items-center justify-center bg-canvas px-6 text-light-grey">
+          <div className="max-w-md rounded-2xl border border-brick-red/50 bg-card p-8 text-center shadow-2xl">
+            <AlertTriangle className="mx-auto h-10 w-10 text-brick-red" />
+            <h1 className="mt-4 font-display text-3xl font-semibold text-light-grey">
               Something went off script
             </h1>
-            <p className="mt-2 text-sm text-[#E9DFC9]/75">{this.state.message}</p>
+            <p className="mt-2 text-sm text-soft-grey">{this.state.message}</p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#C6A15B] px-5 py-2.5 text-sm font-semibold text-[#211A1C] transition hover:bg-[#D8C49A]"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-brick-red px-5 py-2.5 text-sm font-semibold text-light-grey transition hover:bg-brick-red-hover"
             >
               <RotateCcw className="h-4 w-4" />
               Reload Application

@@ -6,23 +6,21 @@ export function ConfigNotice({ compact = false }: { compact?: boolean }) {
 
   return (
     <div
-      className={`rounded-xl border border-[#C6A15B]/45 bg-[#211A1C] text-[#E9DFC9] ${
+      className={`rounded-xl border border-brick-red/45 bg-card text-light-grey ${
         compact ? 'px-4 py-3 text-xs' : 'p-5 text-sm'
       }`}
     >
       <div className="flex items-start gap-3">
-        <DatabaseZap className="mt-0.5 h-5 w-5 shrink-0 text-[#C6A15B]" />
+        <DatabaseZap className="mt-0.5 h-5 w-5 shrink-0 text-brick-red" />
         <div>
-          <p className="font-semibold text-[#C6A15B]">
+          <p className="font-semibold text-light-grey">
             Firebase & Cloudinary Environment Variables Not Configured
           </p>
-          <p className="mt-1 leading-relaxed text-[#D8C49A]/80">
-            Add <code className="text-[#E9DFC9]">VITE_FIREBASE_*</code> and{' '}
-            <code className="text-[#E9DFC9]">VITE_CLOUDINARY_*</code> keys in{' '}
-            <code className="text-[#E9DFC9]">.env</code> (see{' '}
-            <code className="text-[#E9DFC9]">.env.example</code> and{' '}
-            <code className="text-[#E9DFC9]">README.md</code>) to connect live Firestore data, Admin
-            Auth, and Cloudinary uploads.
+          <p className="mt-1 leading-relaxed text-soft-grey">
+            Add <code className="text-light-grey">VITE_FIREBASE_*</code> and{' '}
+            <code className="text-light-grey">VITE_CLOUDINARY_*</code> keys in{' '}
+            <code className="text-light-grey">.env</code> (or Vercel Environment Variables) to
+            connect live Firestore data, Admin Auth, and Cloudinary uploads.
           </p>
         </div>
       </div>

@@ -26,10 +26,10 @@ import { AdminLayout } from '../../components/admin/AdminLayout';
 const STATUS_OPTIONS: RegistrationStatus[] = ['Pending', 'Approved', 'Rejected', 'Cancelled'];
 
 const STATUS_BADGE: Record<RegistrationStatus, string> = {
-  Pending: 'border border-[#C6A15B]/50 bg-[#541B2B] text-[#D8C49A]',
-  Approved: 'border border-[#C6A15B] bg-[#C6A15B] text-[#211A1C]',
-  Rejected: 'border border-rose-400/50 bg-rose-950/70 text-rose-200',
-  Cancelled: 'border border-[#92764B]/40 bg-[#211A1C] text-[#D8C49A]/65',
+  Pending: 'border border-muted-blue/50 bg-surface text-light-grey',
+  Approved: 'border border-muted-blue bg-muted-blue text-[#EAEAEA]',
+  Rejected: 'border border-brick-red bg-brick-red text-light-grey',
+  Cancelled: 'border border-light-grey/20 bg-canvas text-soft-grey',
 };
 
 export function AdminRegistrations() {
@@ -205,7 +205,7 @@ export function AdminRegistrations() {
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-2 rounded-full border border-[#C6A15B]/50 px-4 py-2 text-xs font-semibold text-[#D8C49A] hover:bg-[#541B2B]"
+            className="inline-flex items-center gap-2 rounded-full bg-muted-blue px-4 py-2 text-xs font-semibold text-[#EAEAEA] hover:bg-muted-blue-hover"
           >
             <Download className="h-3.5 w-3.5" />
             Export CSV
@@ -213,7 +213,7 @@ export function AdminRegistrations() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-2 rounded-full bg-[#C6A15B] px-4 py-2 text-xs font-semibold text-[#211A1C] hover:bg-[#D8C49A]"
+            className="inline-flex items-center gap-2 rounded-full bg-brick-red px-4 py-2 text-xs font-semibold text-light-grey hover:bg-brick-red-hover"
           >
             <Printer className="h-3.5 w-3.5" />
             Print List
@@ -232,8 +232,8 @@ export function AdminRegistrations() {
           }}
           className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
             projectFilter === 'ALL'
-              ? 'bg-[#C6A15B] text-[#211A1C]'
-              : 'border border-[#C6A15B]/30 bg-[#35101D] text-[#D8C49A]'
+              ? 'bg-brick-red text-light-grey'
+              : 'border border-muted-blue/30 bg-card text-soft-grey hover:text-light-grey'
           }`}
         >
           All Projects ({Object.values(counters).reduce((a, b) => a + b, 0)})
@@ -249,8 +249,8 @@ export function AdminRegistrations() {
             }}
             className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
               projectFilter === p.id
-                ? 'bg-[#C6A15B] font-semibold text-[#211A1C]'
-                : 'border border-[#C6A15B]/30 bg-[#35101D] text-[#D8C49A]'
+                ? 'bg-brick-red font-semibold text-light-grey'
+                : 'border border-muted-blue/30 bg-card text-soft-grey hover:text-light-grey'
             }`}
           >
             {p.title} ({counters[p.id] || 0})
@@ -259,23 +259,23 @@ export function AdminRegistrations() {
       </div>
 
       {/* Filters & Search */}
-      <div className="no-print mb-6 flex flex-col gap-3 rounded-2xl border border-[#C6A15B]/25 bg-[#35101D]/75 p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="no-print mb-6 flex flex-col gap-3 rounded-2xl border border-muted-blue/25 bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-1 items-center gap-2">
           <div className="relative max-w-md flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#C6A15B]/70" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-blue" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && void handleSearch()}
               placeholder="Search name, mobile, or C30-XXXXXX..."
-              className="w-full rounded-full border border-[#92764B]/45 bg-[#211A1C] py-2 pr-4 pl-10 text-xs text-[#E9DFC9] placeholder:text-[#D8C49A]/45 focus:border-[#C6A15B] focus:outline-none"
+              className="w-full rounded-full border border-muted-blue/35 bg-surface py-2 pr-4 pl-10 text-xs text-light-grey placeholder:text-soft-grey/50 focus:border-muted-blue focus:outline-none"
             />
           </div>
           <button
             type="button"
             onClick={() => void handleSearch()}
-            className="rounded-full bg-[#C6A15B] px-4 py-2 text-xs font-semibold text-[#211A1C]"
+            className="rounded-full bg-brick-red px-4 py-2 text-xs font-semibold text-light-grey hover:bg-brick-red-hover"
           >
             Search
           </button>
@@ -287,7 +287,7 @@ export function AdminRegistrations() {
                 setSearching(false);
                 void loadPage(null, 0);
               }}
-              className="text-xs font-medium text-[#D8C49A] underline"
+              className="text-xs font-medium text-muted-blue underline"
             >
               Clear
             </button>
@@ -295,11 +295,11 @@ export function AdminRegistrations() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-xs text-[#D8C49A]/75">Status:</span>
+          <span className="text-xs text-soft-grey">Status:</span>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as RegistrationStatus | 'ALL')}
-            className="rounded-full border border-[#92764B]/45 bg-[#211A1C] px-3.5 py-1.5 text-xs font-medium text-[#E9DFC9]"
+            className="rounded-full border border-muted-blue/35 bg-surface px-3.5 py-1.5 text-xs font-medium text-light-grey"
           >
             <option value="ALL">All Statuses</option>
             {STATUS_OPTIONS.map((s) => (
@@ -312,11 +312,11 @@ export function AdminRegistrations() {
       </div>
 
       {/* Table */}
-      <div className="overflow-hidden rounded-2xl border border-[#C6A15B]/25 bg-[#35101D]/75 shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-muted-blue/25 bg-card shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-[#C6A15B]/20 bg-[#211A1C]/80 text-[11px] uppercase tracking-wider text-[#C6A15B]">
+              <tr className="border-b border-light-grey/10 bg-surface text-[11px] uppercase tracking-wider text-muted-blue">
                 <th className="px-4 py-3.5">Reg ID</th>
                 <th className="px-4 py-3.5">Participant</th>
                 <th className="px-4 py-3.5">Project</th>
@@ -326,35 +326,35 @@ export function AdminRegistrations() {
                 <th className="no-print px-4 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#C6A15B]/15">
+            <tbody className="divide-y divide-light-grey/10">
               {loading ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-12 text-center text-sm text-[#D8C49A]/70">
+                  <td colSpan={7} className="px-4 py-12 text-center text-sm text-soft-grey">
                     Loading registrations...
                   </td>
                 </tr>
               ) : items.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-12 text-center text-sm text-[#D8C49A]/70">
+                  <td colSpan={7} className="px-4 py-12 text-center text-sm text-soft-grey">
                     No matching registrations found.
                   </td>
                 </tr>
               ) : (
                 items.map((reg) => (
-                  <tr key={reg.id} className="hover:bg-[#541B2B]/40">
-                    <td className="font-mono-num px-4 py-3.5 text-xs font-semibold text-[#C6A15B]">
+                  <tr key={reg.id} className="hover:bg-surface">
+                    <td className="font-mono-num px-4 py-3.5 text-xs font-semibold text-brick-red">
                       {reg.registrationNumber}
                     </td>
                     <td className="px-4 py-3.5">
-                      <p className="font-semibold text-[#E9DFC9]">{reg.name}</p>
-                      <p className="text-xs text-[#D8C49A]/75">{reg.sectionOrDepartment}</p>
+                      <p className="font-semibold text-light-grey">{reg.name}</p>
+                      <p className="text-xs text-soft-grey">{reg.sectionOrDepartment}</p>
                     </td>
-                    <td className="px-4 py-3.5 text-xs font-medium text-[#D8C49A]">
+                    <td className="px-4 py-3.5 text-xs font-medium text-muted-blue">
                       {reg.projectTitle}
                     </td>
                     <td className="px-4 py-3.5 text-xs">
-                      <p className="font-mono-num text-[#E9DFC9]">{reg.mobile}</p>
-                      <p className="text-[#D8C49A]/70">{reg.email}</p>
+                      <p className="font-mono-num text-light-grey">{reg.mobile}</p>
+                      <p className="text-soft-grey">{reg.email}</p>
                     </td>
                     <td className="px-4 py-3.5">
                       <select
@@ -367,13 +367,13 @@ export function AdminRegistrations() {
                         }`}
                       >
                         {STATUS_OPTIONS.map((opt) => (
-                          <option key={opt} value={opt} className="bg-[#211A1C] text-[#E9DFC9]">
+                          <option key={opt} value={opt} className="bg-surface text-light-grey">
                             {opt}
                           </option>
                         ))}
                       </select>
                     </td>
-                    <td className="px-4 py-3.5 text-xs text-[#E9DFC9]/70">
+                    <td className="px-4 py-3.5 text-xs text-soft-grey">
                       {formatDateTime(reg.createdAt)}
                     </td>
                     <td className="no-print px-4 py-3.5 text-right">
@@ -381,7 +381,7 @@ export function AdminRegistrations() {
                         <button
                           type="button"
                           onClick={() => setSelectedReg(reg)}
-                          className="rounded-lg border border-[#C6A15B]/30 p-1.5 text-[#D8C49A] hover:bg-[#541B2B]"
+                          className="rounded-lg border border-muted-blue/30 p-1.5 text-muted-blue hover:bg-surface"
                           title="View Details"
                         >
                           <Eye className="h-3.5 w-3.5" />
@@ -389,7 +389,7 @@ export function AdminRegistrations() {
                         <button
                           type="button"
                           onClick={() => handleDelete(reg)}
-                          className="rounded-lg border border-rose-400/35 p-1.5 text-rose-300 hover:bg-rose-950/60"
+                          className="rounded-lg border border-brick-red/40 p-1.5 text-brick-red hover:bg-brick-red hover:text-light-grey"
                           title="Delete"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -405,14 +405,14 @@ export function AdminRegistrations() {
 
         {/* Pagination Bar */}
         {!searching && (
-          <div className="no-print flex items-center justify-between border-t border-[#C6A15B]/20 px-4 py-3 text-xs text-[#D8C49A]">
+          <div className="no-print flex items-center justify-between border-t border-light-grey/10 px-4 py-3 text-xs text-soft-grey">
             <span>Page {pageIndex + 1} (25 per page)</span>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 disabled={pageIndex === 0 || loading}
                 onClick={handlePrevPage}
-                className="inline-flex items-center gap-1 rounded-full border border-[#C6A15B]/35 px-3 py-1.5 font-medium disabled:opacity-40"
+                className="inline-flex items-center gap-1 rounded-full border border-muted-blue/35 px-3 py-1.5 font-medium text-light-grey disabled:opacity-40"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
                 Previous
@@ -421,7 +421,7 @@ export function AdminRegistrations() {
                 type="button"
                 disabled={!hasMore || loading}
                 onClick={handleNextPage}
-                className="inline-flex items-center gap-1 rounded-full border border-[#C6A15B]/35 px-3 py-1.5 font-medium disabled:opacity-40"
+                className="inline-flex items-center gap-1 rounded-full border border-muted-blue/35 px-3 py-1.5 font-medium text-light-grey disabled:opacity-40"
               >
                 Next
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -434,55 +434,55 @@ export function AdminRegistrations() {
       {/* Registration Detail Modal */}
       {selectedReg && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
           onClick={() => setSelectedReg(null)}
         >
           <div
-            className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#C6A15B]/40 bg-[#35101D] p-6 text-[#E9DFC9] shadow-2xl"
+            className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-muted-blue/40 bg-card p-6 text-light-grey shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between border-b border-[#C6A15B]/20 pb-4">
+            <div className="flex items-start justify-between border-b border-light-grey/10 pb-4">
               <div>
-                <span className="font-mono-num text-xs font-semibold text-[#C6A15B]">
+                <span className="font-mono-num text-xs font-semibold text-brick-red">
                   {selectedReg.registrationNumber}
                 </span>
-                <h3 className="mt-1 font-display text-2xl font-semibold text-[#D8C49A]">
+                <h3 className="mt-1 font-display text-2xl font-semibold text-light-grey">
                   {selectedReg.name}
                 </h3>
-                <p className="text-xs text-[#E9DFC9]/70">{selectedReg.projectTitle}</p>
+                <p className="text-xs text-muted-blue">{selectedReg.projectTitle}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedReg(null)}
-                className="rounded-lg p-1.5 text-[#D8C49A]/70 hover:bg-[#541B2B]"
+                className="rounded-lg p-1.5 text-soft-grey hover:bg-surface"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             <dl className="mt-5 space-y-3 text-sm">
-              <div className="flex justify-between gap-4 border-b border-[#C6A15B]/15 pb-2">
-                <dt className="text-xs text-[#D8C49A]/70">Section / Department</dt>
+              <div className="flex justify-between gap-4 border-b border-light-grey/10 pb-2">
+                <dt className="text-xs text-soft-grey">Section / Department</dt>
                 <dd className="font-medium">{selectedReg.sectionOrDepartment || '—'}</dd>
               </div>
-              <div className="flex justify-between gap-4 border-b border-[#C6A15B]/15 pb-2">
-                <dt className="text-xs text-[#D8C49A]/70">Mobile</dt>
+              <div className="flex justify-between gap-4 border-b border-light-grey/10 pb-2">
+                <dt className="text-xs text-soft-grey">Mobile</dt>
                 <dd className="font-mono-num font-medium">{selectedReg.mobile || '—'}</dd>
               </div>
-              <div className="flex justify-between gap-4 border-b border-[#C6A15B]/15 pb-2">
-                <dt className="text-xs text-[#D8C49A]/70">Email</dt>
+              <div className="flex justify-between gap-4 border-b border-light-grey/10 pb-2">
+                <dt className="text-xs text-soft-grey">Email</dt>
                 <dd className="font-medium">{selectedReg.email || '—'}</dd>
               </div>
-              <div className="flex justify-between gap-4 border-b border-[#C6A15B]/15 pb-2">
-                <dt className="text-xs text-[#D8C49A]/70">Submitted</dt>
+              <div className="flex justify-between gap-4 border-b border-light-grey/10 pb-2">
+                <dt className="text-xs text-soft-grey">Submitted</dt>
                 <dd className="font-medium">{formatDateTime(selectedReg.createdAt)}</dd>
               </div>
               {Object.entries(selectedReg.customFields || {}).map(([k, v]) => (
                 <div
                   key={k}
-                  className="flex justify-between gap-4 border-b border-[#C6A15B]/15 pb-2"
+                  className="flex justify-between gap-4 border-b border-light-grey/10 pb-2"
                 >
-                  <dt className="text-xs text-[#D8C49A]/70">{k}</dt>
+                  <dt className="text-xs text-soft-grey">{k}</dt>
                   <dd className="text-right font-medium">{String(v)}</dd>
                 </div>
               ))}

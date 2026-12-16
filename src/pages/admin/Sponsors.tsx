@@ -136,6 +136,10 @@ export function AdminSponsors() {
     }
   };
 
+  const inputClass =
+    'mt-1.5 w-full rounded-xl border border-muted-blue/35 bg-surface px-4 py-2.5 text-sm text-light-grey';
+  const labelClass = 'text-xs font-semibold uppercase tracking-wider text-muted-blue';
+
   return (
     <AdminLayout
       title="Sponsors & Partners"
@@ -143,17 +147,17 @@ export function AdminSponsors() {
     >
       <form
         onSubmit={handleSubmit}
-        className="rounded-2xl border border-[#C6A15B]/25 bg-[#35101D]/75 p-6 shadow-sm"
+        className="rounded-2xl border border-muted-blue/25 bg-card p-6 shadow-sm"
       >
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-2xl font-semibold text-[#D8C49A]">
+          <h2 className="font-display text-2xl font-semibold text-light-grey">
             {editingId ? 'Edit Sponsor' : 'Add Sponsor or Partner'}
           </h2>
           {editingId && (
             <button
               type="button"
               onClick={resetForm}
-              className="text-xs font-semibold text-[#C6A15B] underline"
+              className="text-xs font-semibold text-muted-blue underline"
             >
               Cancel Edit
             </button>
@@ -162,56 +166,48 @@ export function AdminSponsors() {
 
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">
-              Sponsor Name *
-            </label>
+            <label className={labelClass}>Sponsor Name *</label>
             <input
               type="text"
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2.5 text-sm text-[#E9DFC9]"
+              className={inputClass}
             />
           </div>
           <div>
-            <label className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">
-              Category
-            </label>
+            <label className={labelClass}>Category</label>
             <input
               type="text"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
               placeholder="e.g., Title Sponsor, Knowledge Partner"
-              className="mt-1.5 w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2.5 text-sm text-[#E9DFC9]"
+              className={inputClass}
             />
           </div>
           <div>
-            <label className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">
-              Website URL
-            </label>
+            <label className={labelClass}>Website URL</label>
             <input
               type="url"
               value={websiteUrl}
               onChange={(e) => setWebsiteUrl(e.target.value)}
               placeholder="https://..."
-              className="mt-1.5 w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2.5 text-sm text-[#E9DFC9]"
+              className={inputClass}
             />
           </div>
           <div>
-            <label className="text-xs font-semibold uppercase tracking-wider text-[#C6A15B]">
-              Display Order
-            </label>
+            <label className={labelClass}>Display Order</label>
             <input
               type="number"
               min={1}
               value={displayOrder}
               onChange={(e) => setDisplayOrder(Number(e.target.value))}
-              className="mt-1.5 w-full rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2.5 text-sm text-[#E9DFC9]"
+              className={inputClass}
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#C6A15B] px-5 py-2.5 text-xs font-semibold text-[#211A1C] hover:bg-[#D8C49A]">
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-muted-blue px-5 py-2.5 text-xs font-semibold text-[#EAEAEA] hover:bg-muted-blue-hover">
               <Upload className="h-4 w-4" />
               {uploadPct !== null ? `Uploading ${uploadPct}%` : 'Upload Logo'}
               <input
@@ -226,32 +222,32 @@ export function AdminSponsors() {
               value={logoUrl}
               onChange={(e) => setLogoUrl(e.target.value)}
               placeholder="Or paste logo image URL..."
-              className="flex-1 rounded-xl border border-[#92764B]/45 bg-[#211A1C] px-4 py-2 text-xs text-[#E9DFC9]"
+              className="flex-1 rounded-xl border border-muted-blue/35 bg-surface px-4 py-2 text-xs text-light-grey"
             />
             {logoUrl && (
               <img
                 src={cloudinaryOptimize(logoUrl, 200)}
                 alt="Logo preview"
-                className="h-10 rounded border border-[#C6A15B]/30 bg-[#211A1C] p-1 object-contain"
+                className="h-10 rounded border border-muted-blue/30 bg-surface p-1 object-contain"
               />
             )}
           </div>
         </div>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-          <label className="inline-flex items-center gap-2 text-sm font-medium text-[#E9DFC9]">
+          <label className="inline-flex items-center gap-2 text-sm font-medium text-light-grey">
             <input
               type="checkbox"
               checked={published}
               onChange={(e) => setPublished(e.target.checked)}
-              className="accent-[#C6A15B]"
+              className="accent-[#AB332E]"
             />
             Published on public website
           </label>
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 rounded-full bg-[#C6A15B] px-6 py-2.5 text-xs font-semibold text-[#211A1C] hover:bg-[#D8C49A]"
+            className="inline-flex items-center gap-2 rounded-full bg-brick-red px-6 py-2.5 text-xs font-semibold text-light-grey hover:bg-brick-red-hover"
           >
             <Plus className="h-4 w-4" />
             {saving ? 'Saving...' : editingId ? 'Update Sponsor' : 'Add Sponsor'}
@@ -261,33 +257,33 @@ export function AdminSponsors() {
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {loading ? (
-          <div className="h-32 animate-pulse rounded-2xl bg-[#35101D]/60" />
+          <div className="h-32 animate-pulse rounded-2xl bg-card" />
         ) : sponsors.length === 0 ? (
-          <div className="col-span-full rounded-2xl border border-dashed border-[#C6A15B]/30 bg-[#35101D]/45 p-10 text-center text-sm text-[#D8C49A]/70">
+          <div className="col-span-full rounded-2xl border border-dashed border-muted-blue/30 bg-surface p-10 text-center text-sm text-soft-grey">
             No sponsors added yet.
           </div>
         ) : (
           sponsors.map((s) => (
             <div
               key={s.id}
-              className="flex flex-col justify-between rounded-2xl border border-[#C6A15B]/25 bg-[#35101D]/75 p-5 shadow-sm"
+              className="flex flex-col justify-between rounded-2xl border border-muted-blue/25 bg-card p-5 shadow-sm"
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="rounded-full border border-[#C6A15B]/25 bg-[#211A1C] px-2.5 py-0.5 text-[10px] font-semibold text-[#D8C49A]">
+                  <span className="rounded-full border border-muted-blue/30 bg-surface px-2.5 py-0.5 text-[10px] font-semibold text-muted-blue">
                     #{s.displayOrder} • {s.category}
                   </span>
                   <span
                     className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${
                       s.published
-                        ? 'border-[#C6A15B]/55 bg-[#211A1C] text-[#C6A15B]'
-                        : 'border-[#92764B]/40 bg-[#541B2B] text-[#D8C49A]'
+                        ? 'border-muted-blue/50 bg-muted-blue/20 text-light-grey'
+                        : 'border-brick-red/45 bg-brick-red/15 text-soft-grey'
                     }`}
                   >
                     {s.published ? 'Published' : 'Hidden'}
                   </span>
                 </div>
-                <div className="my-4 flex h-16 items-center justify-center rounded-xl border border-[#C6A15B]/15 bg-[#211A1C] p-2">
+                <div className="my-4 flex h-16 items-center justify-center rounded-xl border border-light-grey/10 bg-surface p-2">
                   {s.logoUrl ? (
                     <img
                       src={cloudinaryOptimize(s.logoUrl, 300)}
@@ -295,19 +291,19 @@ export function AdminSponsors() {
                       className="max-h-12 object-contain"
                     />
                   ) : (
-                    <span className="font-display text-xl font-semibold text-[#D8C49A]">
+                    <span className="font-display text-xl font-semibold text-light-grey">
                       {s.name}
                     </span>
                   )}
                 </div>
-                <h3 className="font-semibold text-[#E9DFC9]">{s.name}</h3>
+                <h3 className="font-semibold text-light-grey">{s.name}</h3>
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-[#C6A15B]/15 pt-3">
+              <div className="mt-4 flex items-center justify-between border-t border-light-grey/10 pt-3">
                 <button
                   type="button"
                   onClick={() => void handleToggle(s)}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#D8C49A] hover:text-[#C6A15B]"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-muted-blue hover:text-light-grey"
                 >
                   {s.published ? (
                     <>
@@ -323,14 +319,14 @@ export function AdminSponsors() {
                   <button
                     type="button"
                     onClick={() => handleEdit(s)}
-                    className="rounded p-1.5 text-[#D8C49A] hover:bg-[#541B2B]"
+                    className="rounded p-1.5 text-light-grey hover:bg-surface"
                   >
                     <Edit className="h-3.5 w-3.5" />
                   </button>
                   <button
                     type="button"
                     onClick={() => void handleDelete(s)}
-                    className="rounded p-1.5 text-rose-300 hover:bg-rose-950/60"
+                    className="rounded p-1.5 text-brick-red hover:bg-brick-red hover:text-light-grey"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

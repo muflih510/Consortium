@@ -49,8 +49,8 @@ export function PublicNavbar({ forceSolid = false }: { forceSolid?: boolean }) {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         solid
-          ? 'border-b border-[#C6A15B]/25 bg-[#35101D]/95 py-3 shadow-xl backdrop-blur-md'
-          : 'border-b border-[#C6A15B]/15 bg-[#35101D]/55 py-4 backdrop-blur-md'
+          ? 'border-b border-muted-blue/25 bg-canvas/95 py-3 shadow-xl backdrop-blur-md'
+          : 'border-b border-light-grey/10 bg-canvas/65 py-4 backdrop-blur-md'
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -74,13 +74,13 @@ export function PublicNavbar({ forceSolid = false }: { forceSolid?: boolean }) {
                 onClick={() => handleNavClick(item.hash)}
                 className={`relative px-3.5 py-2 text-sm font-medium transition ${
                   isActive
-                    ? 'text-[#D8C49A]'
-                    : 'text-[#E9DFC9]/85 hover:text-[#C6A15B]'
+                    ? 'text-light-grey'
+                    : 'text-soft-grey hover:text-light-grey'
                 }`}
               >
                 {item.label}
                 {isActive && (
-                  <span className="absolute right-3.5 bottom-0.5 left-3.5 h-0.5 rounded-full bg-[#C6A15B]" />
+                  <span className="absolute right-3.5 bottom-0.5 left-3.5 h-0.5 rounded-full bg-brick-red" />
                 )}
               </button>
             );
@@ -91,7 +91,7 @@ export function PublicNavbar({ forceSolid = false }: { forceSolid?: boolean }) {
           <button
             type="button"
             onClick={() => handleNavClick('#projects')}
-            className="hidden items-center gap-1.5 rounded-full bg-[#C6A15B] px-5 py-2.5 text-sm font-semibold text-[#211A1C] shadow-sm transition hover:bg-[#D8C49A] sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-full bg-brick-red px-5 py-2.5 text-sm font-semibold text-light-grey shadow-sm transition hover:bg-brick-red-hover sm:inline-flex"
           >
             Register Now
           </button>
@@ -99,7 +99,7 @@ export function PublicNavbar({ forceSolid = false }: { forceSolid?: boolean }) {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#C6A15B]/35 text-[#E9DFC9] transition hover:bg-[#541B2B]/60 lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-muted-blue/40 text-light-grey transition hover:bg-card lg:hidden"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -113,7 +113,7 @@ export function PublicNavbar({ forceSolid = false }: { forceSolid?: boolean }) {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-t border-[#C6A15B]/20 bg-[#35101D] lg:hidden"
+            className="overflow-hidden border-t border-muted-blue/20 bg-surface lg:hidden"
           >
             <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4">
               {NAV_ITEMS.map((item) => (
@@ -121,7 +121,7 @@ export function PublicNavbar({ forceSolid = false }: { forceSolid?: boolean }) {
                   key={item.hash}
                   type="button"
                   onClick={() => handleNavClick(item.hash)}
-                  className="rounded-lg px-3 py-2.5 text-left text-sm font-medium text-[#E9DFC9] transition hover:bg-[#541B2B] hover:text-[#C6A15B]"
+                  className="rounded-lg px-3 py-2.5 text-left text-sm font-medium text-light-grey transition hover:bg-card hover:text-muted-blue"
                 >
                   {item.label}
                 </button>
@@ -129,7 +129,7 @@ export function PublicNavbar({ forceSolid = false }: { forceSolid?: boolean }) {
               <button
                 type="button"
                 onClick={() => handleNavClick('#projects')}
-                className="mt-2 flex items-center justify-center rounded-full bg-[#C6A15B] px-4 py-3 text-sm font-semibold text-[#211A1C]"
+                className="mt-2 flex items-center justify-center rounded-full bg-brick-red px-4 py-3 text-sm font-semibold text-light-grey"
               >
                 Register Now
               </button>
