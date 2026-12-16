@@ -1,0 +1,139 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/adminUsers/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/adminUsers/$(request.auth.uid)).data.active != false &&
+        (
+          get(/databases/$(database)/documents/adminUsers/$(request.auth.uid)).data.role == 'admin' ||
+          (
+            !('role' in get(/databases/$(database)/documents/adminUsers/$(request.auth.uid)).data) &&
+            get(/databases/$(database)/documents/adminUsers/$(request.auth.uid)).data.active == true
+          )
+        );
+    }
+
+    function isValidProjectForRegistration(projectId) {
+      let projectPath = /databases/$(database)/documents/projects/$(projectId);
+      return projectId is string &&
+        exists(projectPath) &&
+        get(projectPath).data.status == 'published' &&
+        get(projectPath).data.registrationEnabled == true;
+    }
+
+    function withinCapacity(projectId, nextCount) {
+      let proj = get(/databases/$(database)/documents/projects/$(projectId)).data;
+      return !('maxParticipants' in proj) ||
+        proj.maxParticipants == 0 ||
+        nextCount <= proj.maxParticipants;
+    }
+
+    // Admin allowlist: users can only read their own record; never client-writable
+    match /adminUsers/{uid} {
+      allow get: if isAuthenticated() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    // Campaign website settings
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Projects / Programs
+    match /projects/{projectId} {
+      allow read: if resource.data.status == 'published' || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Aggregate public counters (zero PII; used for public stats and slot availability)
+    match /projectCounters/{projectId} {
+      allow read: if true;
+      allow create: if isAdmin() || (
+        isValidProjectForRegistration(projectId) &&
+        request.resource.data.keys().hasOnly(['projectId', 'count', 'updatedAt']) &&
+        request.resource.data.projectId == projectId &&
+        request.resource.data.count == 1 &&
+        withinCapacity(projectId, 1)
+      );
+      allow update: if isAdmin() || (
+        isValidProjectForRegistration(projectId) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count', 'updatedAt']) &&
+        request.resource.data.count == resource.data.count + 1 &&
+        withinCapacity(projectId, request.resource.data.count)
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Private participant registrations (never publicly readable or listable)
+    match /registrations/{registrationId} {
+      allow read, update, delete: if isAdmin();
+      allow create: if request.resource.data.keys().hasAll([
+          'projectId',
+          'projectTitle',
+          'registrationNumber',
+          'name',
+          'mobile',
+          'email',
+          'status',
+          'createdAt'
+        ]) &&
+        request.resource.data.status == 'Pending' &&
+        request.resource.data.name is string &&
+        request.resource.data.name.size() > 0 &&
+        request.resource.data.name.size() <= 160 &&
+        request.resource.data.registrationNumber is string &&
+        request.resource.data.registrationNumber.size() >= 6 &&
+        isValidProjectForRegistration(request.resource.data.projectId);
+    }
+
+    // Duplicate registration locks (create-only for public during registration transaction)
+    match /registrationLocks/{lockId} {
+      allow read, update, delete: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['projectId', 'registrationId', 'createdAt']) &&
+        isValidProjectForRegistration(request.resource.data.projectId) &&
+        existsAfter(/databases/$(database)/documents/registrations/$(request.resource.data.registrationId));
+    }
+
+    // Schedule entries
+    match /schedule/{scheduleId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Live Photo Gallery metadata
+    match /gallery/{photoId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Live Updates & Announcements
+    match /updates/{updateId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Promotional Posters
+    match /posters/{posterId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Campaign Brochures
+    match /brochures/{brochureId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Sponsors & Partners
+    match /sponsors/{sponsorId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}

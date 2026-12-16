@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #541B2B;
+  --color-wine: #35101D;
+  --color-gold-antique: #C6A15B;
+  --color-champagne: #D8C49A;
+  --color-cream-rich: #E9DFC9;
+  --color-bronze: #92764B;
+  --color-charcoal: #211A1C;
+  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #35101D;
+    color: #E9DFC9;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  input,
+  textarea,
+  select {
+    color-scheme: dark;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes consortium-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: consortium-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Architectural heritage grid textures */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(198, 161, 91, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(198, 161, 91, 0.08) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-editorial-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(216, 196, 154, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(216, 196, 154, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Custom heritage scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #211A1C;
+}
+::-webkit-scrollbar-thumb {
+  background: #92764B;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C6A15B;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #35101D !important;
+    color: #E9DFC9 !important;
+  }
+}
